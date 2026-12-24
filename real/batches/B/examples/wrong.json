@@ -97,5 +97,40 @@
       }
     },
     "evidence": ["2203.11171v4:p001b006", "2205.11916v4:p001b008", "2305.10601v2:p001b010", "2210.03629v3:p001b005"]
+  },
+  "B104": {
+    "fields": {
+      "react_alfworld_gain": {
+        "sources": ["2210.03629v3"],
+        "value": 34,
+        "unit": "百分点",
+        "evidence": ["2210.03629v3:p001b005"]
+      },
+      "react_webshop_gain": {
+        "sources": ["2210.03629v3"],
+        "value": 10,
+        "unit": "倍",
+        "evidence": ["2210.03629v3:p001b005"]
+      },
+      "reflexion_humaneval_pass1": {
+        "sources": ["2303.11366v4"],
+        "value": 91,
+        "unit": "%",
+        "evidence": ["2303.11366v4:p001b009"]
+      },
+      "react_reflexion_gain_sum": {
+        "sources": ["2210.03629v3", "2303.11366v4"],
+        "value": 44,
+        "unit": "百分点",
+        "evidence": ["2210.03629v3:p001b005", "2303.11366v4:p001b009"]
+      },
+      "toolformer_humaneval_pass1": {
+        "sources": ["2302.04761v1"],
+        "value": 34,
+        "unit": "%",
+        "evidence": ["2302.04761v1:p001b010"]
+      }
+    },
+    "evidence": ["2210.03629v3:p001b005", "2303.11366v4:p001b009", "2302.04761v1:p001b010"]
   }
 }

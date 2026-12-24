@@ -36,5 +36,18 @@
       "react_gsm8k_gain"
     ],
     "limit": 4
+  },
+  {
+    "id": "B104",
+    "type": "fields",
+    "prompt": "只依据给定的三篇固定版本论文（agent 族）逐字段作答。每个字段给出 sources（版本化论文 ID，可能多篇）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nreact_alfworld_gain：ReAct 摘要报告的 ALFWorld 绝对成功率提升百分点。单位候选：百分点、倍。\nreact_webshop_gain：ReAct 摘要报告的 WebShop 绝对成功率提升百分点。单位候选：百分点、倍。\nreflexion_humaneval_pass1：Reflexion 在 HumanEval（Python）上的 pass@1 准确率。单位候选：%、倍。\nreact_reflexion_gain_sum：ReAct 的 ALFWorld 绝对成功率提升与 Reflexion 的 HumanEval pass@1 相对 GPT-4 的提升之和（百分点，需同时给出两篇作为 source）。单位候选：百分点、倍。\ntoolformer_humaneval_pass1：Toolformer 摘要报告的 HumanEval（Python）pass@1 准确率；若该文未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
+    "fields": [
+      "react_alfworld_gain",
+      "react_webshop_gain",
+      "reflexion_humaneval_pass1",
+      "react_reflexion_gain_sum",
+      "toolformer_humaneval_pass1"
+    ],
+    "limit": 3
   }
 ]

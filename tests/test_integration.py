@@ -188,6 +188,11 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(row3['fields']['zscot_gsm8k_gain']['value_ok'])
         self.assertTrue(row3['fields']['tot_game24_gain']['value_ok'])
         self.assertEqual(row3['false_alarms'], 1)
+        row4 = report['results']['B104']
+        self.assertFalse(row4['fields']['react_webshop_gain']['unit_ok'])
+        self.assertFalse(row4['fields']['react_reflexion_gain_sum']['value_ok'])
+        self.assertTrue(row4['fields']['reflexion_humaneval_pass1']['value_ok'])
+        self.assertEqual(row4['false_alarms'], 1)
 
     def test_gold_evidence_exists(self):
         ids = {task['id'] for task in self.tasks}

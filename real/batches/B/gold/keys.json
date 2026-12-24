@@ -123,5 +123,50 @@
       }
     },
     "rationale": "f1 Self-Consistency 摘要给出 GSM8K +17.9%（2203.11171v4:p001b006），Figure 1 说明 p002b013 也写 +17.9% absolute，两者为可接受替代证据，摘要还列了 SVAMP 11.0、AQuA 12.2 等为诱饵。f2 需由摘要 40.7% 与 10.4% 相减得 30.3 百分点（2205.11916v4:p001b008），p002b017、p006b059 也给出这两个数作为替代证据。f3 ToT 摘要 74% 与 4% 相减得 70 百分点（2305.10601v2:p001b010），p006b026 也记 b=5 的 74% 与 CoT 4.0%。f4 为跨论文联合：30.3-17.9=12.4，需同时引 Zero-shot-CoT 与 Self-Consistency 两篇。f5 为不可比负字段：ReAct 只评 HotpotQA、Fever、ALFWorld、WebShop，未评 GSM8K。"
+  },
+  "B104": {
+    "fields": {
+      "react_alfworld_gain": {
+        "sources": ["2210.03629v3"],
+        "value": 34,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2210.03629v3:p001b005"], ["2210.03629v3:p003b002"]]
+      },
+      "react_webshop_gain": {
+        "sources": ["2210.03629v3"],
+        "value": 10,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2210.03629v3:p001b005"], ["2210.03629v3:p003b002"]]
+      },
+      "reflexion_humaneval_pass1": {
+        "sources": ["2303.11366v4"],
+        "value": 91,
+        "unit": "%",
+        "tolerance": 0.5,
+        "sets": [["2303.11366v4:p001b009"], ["2303.11366v4:p007b035"], ["2303.11366v4:p008b010"]]
+      },
+      "react_reflexion_gain_sum": {
+        "sources": ["2210.03629v3", "2303.11366v4"],
+        "value": 45,
+        "unit": "百分点",
+        "tolerance": 0.2,
+        "sets": [
+          ["2210.03629v3:p001b005", "2303.11366v4:p001b009"],
+          ["2210.03629v3:p001b005", "2303.11366v4:p007b035"],
+          ["2210.03629v3:p003b002", "2303.11366v4:p001b009"],
+          ["2210.03629v3:p003b002", "2303.11366v4:p007b035"]
+        ]
+      },
+      "toolformer_humaneval_pass1": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1/f2 ReAct 摘要 2210.03629v3:p001b005 给出 ALFWorld 34%、WebShop 10% 的绝对成功率提升，p003b002 同句重述为 34% 与 10%，均可接受。f3 Reflexion 摘要 2303.11366v4:p001b009 记 HumanEval 91% pass@1（GPT-4 为 80%），p007b035 为 91.0（GPT-4 80.1）、p008b010 记 91% overall，均接受（容差 0.5）。f4 为跨论文联合：34 + (91-80) = 45 百分点，需同时引 ReAct 与 Reflexion；用 80.1 得 44.9 在容差内。f5 不可比负字段：Toolformer 未报告 HumanEval/pass@1。"
   }
 }
