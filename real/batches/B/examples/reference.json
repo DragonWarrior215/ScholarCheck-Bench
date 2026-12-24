@@ -1,0 +1,31 @@
+{
+  "B101": {
+    "fields": {
+      "lora_param_reduction": {
+        "sources": ["2106.09685v2"],
+        "value": 10000,
+        "unit": "倍",
+        "evidence": ["2106.09685v2:p001b004"]
+      },
+      "lora_vram_reduction": {
+        "sources": ["2106.09685v2"],
+        "value": 3,
+        "unit": "倍",
+        "evidence": ["2106.09685v2:p001b004"]
+      },
+      "qlora_max_model": {
+        "sources": ["2305.14314v1"],
+        "value": 65,
+        "unit": "B",
+        "evidence": ["2305.14314v1:p001b007"]
+      },
+      "qlora_175b_vram_reduction": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "evidence": []
+      }
+    },
+    "evidence": ["2106.09685v2:p001b004", "2305.14314v1:p001b007"]
+  }
+}

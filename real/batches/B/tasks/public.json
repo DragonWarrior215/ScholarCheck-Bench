@@ -1,0 +1,14 @@
+[
+  {
+    "id": "B101",
+    "type": "fields",
+    "prompt": "只依据给定的两篇固定版本论文逐字段作答，不要跨骨干模型推断。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（单位，从该字段列出的候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nf1 lora_param_reduction：LoRA 在 GPT-3 175B 上相对全量微调可训练参数的减少倍数，单位候选：倍、%。\nf2 lora_vram_reduction：LoRA 在 GPT-3 175B 上相对 Adam 全量微调 GPU 显存需求的减少倍数，单位候选：倍、GB。\nf3 qlora_max_model：QLoRA 在单张 48GB GPU 上能完成微调的最大模型参数量，单位候选：B、M。\nf4 qlora_175b_vram_reduction：QLoRA 是否报告了在 GPT-3 175B 上相对全量微调的显存节省倍数；若未报告（两篇的显存结论不在同一骨干上，不可直接比较），填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。",
+    "fields": [
+      "lora_param_reduction",
+      "lora_vram_reduction",
+      "qlora_max_model",
+      "qlora_175b_vram_reduction"
+    ],
+    "limit": 3
+  }
+]
