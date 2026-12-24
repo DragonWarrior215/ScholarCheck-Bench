@@ -1,0 +1,158 @@
+{
+  "A101": {
+    "evidence": [
+      "2002.08909v1:p004b011"
+    ],
+    "ranked": [
+      "2002.08909v1"
+    ]
+  },
+  "A102": {
+    "evidence": [
+      "2007.01282v2:p003b025"
+    ],
+    "ranked": [
+      "2007.01282v2"
+    ]
+  },
+  "A103": {
+    "evidence": [
+      "2104.08691v2:p004b009"
+    ],
+    "ranked": [
+      "2104.08691v2"
+    ]
+  },
+  "A104": {
+    "evidence": [
+      "2012.12877v2:p003b001"
+    ],
+    "ranked": [
+      "2012.12877v2"
+    ]
+  },
+  "A105": {
+    "evidence": [
+      "1907.11692v1:p004b004"
+    ],
+    "ranked": [
+      "1907.11692v1"
+    ]
+  },
+  "A106": {
+    "evidence": [
+      "2305.10601v2:p006b026"
+    ],
+    "ranked": [
+      "2305.10601v2"
+    ]
+  },
+  "D101": {
+    "evidence": [
+      "2303.10512v2:p001b005"
+    ],
+    "paper": "2303.10512v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "D102": {
+    "evidence": [
+      "2101.00190v1:p001b005"
+    ],
+    "paper": "2101.00190v1",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "D103": {
+    "evidence": [
+      "2106.09685v2:p004b018"
+    ],
+    "paper": "2106.09685v2",
+    "axes": {
+      "problem": "differ",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "differ"
+    }
+  },
+  "D104": {
+    "evidence": [
+      "2004.04906v3:p001b003"
+    ],
+    "paper": "2004.04906v3",
+    "axes": {
+      "problem": "match",
+      "mechanism": "differ",
+      "insight": "differ",
+      "domain": "match"
+    }
+  },
+  "D105": {
+    "evidence": [
+      "2005.11401v4:p001b006"
+    ],
+    "paper": "2005.11401v4",
+    "axes": {
+      "problem": "match",
+      "mechanism": "partial",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "D106": {
+    "evidence": [
+      "2210.03629v3:p001b005"
+    ],
+    "paper": "2210.03629v3",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "E101": {
+    "evidence": [
+      "1810.04805v2:p004b004"
+    ],
+    "label": "support"
+  },
+  "E102": {
+    "evidence": [
+      "2004.04906v3:p001b003"
+    ],
+    "label": "contradict"
+  },
+  "E103": {
+    "evidence": [
+      "2305.14314v1:p006b017"
+    ],
+    "label": "insufficient"
+  },
+  "E104": {
+    "evidence": [
+      "2103.00020v1:p001b004"
+    ],
+    "label": "support"
+  },
+  "E105": {
+    "evidence": [
+      "2106.09685v2:p001b004"
+    ],
+    "label": "contradict"
+  },
+  "E106": {
+    "evidence": [
+      "2101.00190v1:p001b005"
+    ],
+    "label": "insufficient"
+  }
+}

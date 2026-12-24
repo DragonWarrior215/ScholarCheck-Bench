@@ -1,0 +1,218 @@
+{
+  "A101": {
+    "sets": [
+      [
+        "2002.08909v1:p004b011"
+      ]
+    ],
+    "rationale": "文档编码器更新会使缓存过期，作者采用异步全库刷新。",
+    "targets": [
+      "2002.08909v1"
+    ]
+  },
+  "A102": {
+    "sets": [
+      [
+        "2007.01282v2:p003b025"
+      ]
+    ],
+    "rationale": "FiD 把段落间交互留到解码阶段。",
+    "targets": [
+      "2007.01282v2"
+    ]
+  },
+  "A103": {
+    "sets": [
+      [
+        "2104.08691v2:p004b009"
+      ]
+    ],
+    "rationale": "110 亿参数时提示调优可匹敌多任务模型调优。",
+    "targets": [
+      "2104.08691v2"
+    ]
+  },
+  "A104": {
+    "sets": [
+      [
+        "2012.12877v2:p003b001"
+      ]
+    ],
+    "rationale": "蒸馏标记的目标是复现教师预测。",
+    "targets": [
+      "2012.12877v2"
+    ]
+  },
+  "A105": {
+    "sets": [
+      [
+        "1907.11692v1:p004b004"
+      ]
+    ],
+    "rationale": "动态遮盖每次重新生成模式。",
+    "targets": [
+      "1907.11692v1"
+    ]
+  },
+  "A106": {
+    "sets": [
+      [
+        "2305.10601v2:p006b026"
+      ]
+    ],
+    "rationale": "宽度 1 和 5 分别达到 45% 和 74%，不能将两个结果混用。",
+    "targets": [
+      "2305.10601v2"
+    ]
+  },
+  "D101": {
+    "sets": [
+      [
+        "2303.10512v2:p001b005"
+      ]
+    ],
+    "rationale": "预算按重要性调整，裁剪对象与分解形式均吻合。",
+    "paper": "2303.10512v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "D102": {
+    "sets": [
+      [
+        "2101.00190v1:p001b005"
+      ]
+    ],
+    "rationale": "原文同时列出 GPT-2 表格生成和 BART 摘要任务。",
+    "paper": "2101.00190v1",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "D103": {
+    "sets": [
+      [
+        "2106.09685v2:p004b018"
+      ]
+    ],
+    "rationale": "低秩因子和低内在秩假设相同，任务与领域不同。",
+    "paper": "2106.09685v2",
+    "axes": {
+      "problem": "differ",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "differ"
+    }
+  },
+  "D104": {
+    "sets": [
+      [
+        "2004.04906v3:p001b003"
+      ]
+    ],
+    "rationale": "相同任务与领域，稀疏词项匹配不同于双编码器学习稠密表示。",
+    "paper": "2004.04906v3",
+    "axes": {
+      "problem": "match",
+      "mechanism": "differ",
+      "insight": "differ",
+      "domain": "match"
+    }
+  },
+  "D105": {
+    "sets": [
+      [
+        "2005.11401v4:p001b006"
+      ]
+    ],
+    "rationale": "保留了序列级方案，未覆盖逐词切换文档的另一方案。",
+    "paper": "2005.11401v4",
+    "axes": {
+      "problem": "match",
+      "mechanism": "partial",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "D106": {
+    "sets": [
+      [
+        "2210.03629v3:p001b005"
+      ]
+    ],
+    "rationale": "交替推理与动作、双向互补和任务覆盖均一致。",
+    "paper": "2210.03629v3",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    }
+  },
+  "E101": {
+    "sets": [
+      [
+        "1810.04805v2:p004b004"
+      ]
+    ],
+    "rationale": "比例的分母是被选中的位置。",
+    "label": "support"
+  },
+  "E102": {
+    "sets": [
+      [
+        "2004.04906v3:p001b003"
+      ]
+    ],
+    "rationale": "摘要明确对应 Top-20 段落检索准确率。",
+    "label": "contradict"
+  },
+  "E103": {
+    "sets": [
+      [
+        "2305.14314v1:p006b017"
+      ]
+    ],
+    "rationale": "该段仅给出批量 16 的观察，不能外推到 64。",
+    "label": "insufficient"
+  },
+  "E104": {
+    "sets": [
+      [
+        "2103.00020v1:p001b004"
+      ],
+      [
+        "2103.00020v1:p002b064"
+      ],
+      [
+        "2103.00020v1:p003b018"
+      ]
+    ],
+    "rationale": "摘要和数据集正文均明确报告四亿对。",
+    "label": "support"
+  },
+  "E105": {
+    "sets": [
+      [
+        "2106.09685v2:p001b004"
+      ]
+    ],
+    "rationale": "两项缩减倍数对调了。",
+    "label": "contradict"
+  },
+  "E106": {
+    "sets": [
+      [
+        "2101.00190v1:p001b005"
+      ]
+    ],
+    "rationale": "摘要给出定性描述，未指明该指标的具体分差。",
+    "label": "insufficient"
+  }
+}

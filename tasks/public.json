@@ -1,0 +1,73 @@
+[
+  {
+    "id": "A01",
+    "type": "retrieval",
+    "query": "工单分类 低秩增量 frozen ticket",
+    "prompt": "找出冻结编码器并用低秩增量处理工单分类的论文，给出首选论文的方法证据。",
+    "k": 2,
+    "limit": 2
+  },
+  {
+    "id": "D01",
+    "type": "idea",
+    "query": "工单分类 低秩增量 两个小矩阵",
+    "prompt": "拟用两个小矩阵的乘积近似冻结编码器的权重更新，减少工单分类的可训练参数。找出最接近的先例，逐维对比。",
+    "limit": 2,
+    "features": {
+      "problem": "ticket",
+      "mechanism": "low_rank",
+      "insight": "fewer_parameters",
+      "domain": "service"
+    }
+  },
+  {
+    "id": "D02",
+    "type": "idea",
+    "query": "低秩增量 图像分类",
+    "prompt": "将图像分类中两个小矩阵近似权重更新以节省训练参数的方法，与 P01.v1 对比。问题按具体任务划分。",
+    "paper": "P01.v1",
+    "limit": 2,
+    "features": {
+      "problem": "image",
+      "mechanism": "low_rank",
+      "insight": "fewer_parameters",
+      "domain": "vision"
+    }
+  },
+  {
+    "id": "E01",
+    "type": "citation",
+    "paper": "P01.v1",
+    "prompt": "该文英文工单测试准确率提升了15个百分点。",
+    "limit": 2,
+    "claim": {
+      "metric": "accuracy",
+      "mode": "points",
+      "value": 15
+    }
+  },
+  {
+    "id": "E02",
+    "type": "citation",
+    "paper": "P01.v1",
+    "prompt": "该文英文工单测试准确率相对提升了15%。",
+    "limit": 2,
+    "claim": {
+      "metric": "accuracy",
+      "mode": "relative",
+      "value": 15
+    }
+  },
+  {
+    "id": "E03",
+    "type": "citation",
+    "paper": "P02.v1",
+    "prompt": "该文测试准确率达到92%。",
+    "limit": 2,
+    "claim": {
+      "metric": "accuracy",
+      "mode": "value",
+      "value": 92
+    }
+  }
+]

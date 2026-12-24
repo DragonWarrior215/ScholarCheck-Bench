@@ -1,0 +1,28 @@
+# 论文索引
+
+日期为 PDF 版本日期。页码从文件第一页起算。
+
+- [2106.09685v2](pdf/2106.09685.pdf) · LoRA: Low-Rank Adaptation of Large Language Models · 2021-10-16 · 26 页 · [来源](https://arxiv.org/abs/2106.09685v2)
+- [2305.14314v1](pdf/2305.14314.pdf) · QLoRA: Efficient Finetuning of Quantized LLMs · 2023-05-23 · 26 页 · [来源](https://arxiv.org/abs/2305.14314v1)
+- [2101.00190v1](pdf/2101.00190.pdf) · Prefix-Tuning: Optimizing Continuous Prompts for Generation · 2021-01-01 · 15 页 · [来源](https://arxiv.org/abs/2101.00190v1)
+- [2104.08691v2](pdf/2104.08691.pdf) · The Power of Scale for Parameter-Efficient Prompt Tuning · 2021-09-02 · 15 页 · [来源](https://arxiv.org/abs/2104.08691v2)
+- [2303.10512v2](pdf/2303.10512.pdf) · AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning · 2023-12-20 · 17 页 · [来源](https://arxiv.org/abs/2303.10512v2)
+- [2005.11401v4](pdf/2005.11401.pdf) · Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · 2021-04-12 · 19 页 · [来源](https://arxiv.org/abs/2005.11401v4)
+- [2004.04906v3](pdf/2004.04906.pdf) · Dense Passage Retrieval for Open-Domain Question Answering · 2020-09-30 · 13 页 · [来源](https://arxiv.org/abs/2004.04906v3)
+- [2002.08909v1](pdf/2002.08909.pdf) · REALM: Retrieval-Augmented Language Model Pre-Training · 2020-02-10 · 12 页 · [来源](https://arxiv.org/abs/2002.08909v1)
+- [2007.01282v2](pdf/2007.01282.pdf) · Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering · 2021-02-03 · 6 页 · [来源](https://arxiv.org/abs/2007.01282v2)
+- [1706.03762v7](pdf/1706.03762.pdf) · Attention Is All You Need · 2023-08-02 · 15 页 · [来源](https://arxiv.org/abs/1706.03762v7)
+- [1810.04805v2](pdf/1810.04805.pdf) · BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding · 2019-05-24 · 16 页 · [来源](https://arxiv.org/abs/1810.04805v2)
+- [1907.11692v1](pdf/1907.11692.pdf) · RoBERTa: A Robustly Optimized BERT Pretraining Approach · 2019-07-26 · 13 页 · [来源](https://arxiv.org/abs/1907.11692v1)
+- [1910.10683v4](pdf/1910.10683.pdf) · Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer · 2023-09-19 · 67 页 · [来源](https://arxiv.org/abs/1910.10683v4)
+- [2010.11929v2](pdf/2010.11929.pdf) · An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale · 2021-06-03 · 22 页 · [来源](https://arxiv.org/abs/2010.11929v2)
+- [2012.12877v2](pdf/2012.12877.pdf) · Training data-efficient image transformers & distillation through attention · 2021-01-15 · 22 页 · [来源](https://arxiv.org/abs/2012.12877v2)
+- [2103.14030v2](pdf/2103.14030.pdf) · Swin Transformer: Hierarchical Vision Transformer using Shifted Windows · 2021-08-17 · 14 页 · [来源](https://arxiv.org/abs/2103.14030v2)
+- [2103.00020v1](pdf/2103.00020.pdf) · Learning Transferable Visual Models From Natural Language Supervision · 2021-02-26 · 48 页 · [来源](https://arxiv.org/abs/2103.00020v1)
+- [2210.03629v3](pdf/2210.03629.pdf) · ReAct: Synergizing Reasoning and Acting in Language Models · 2023-03-10 · 33 页 · [来源](https://arxiv.org/abs/2210.03629v3)
+- [2201.11903v6](pdf/2201.11903.pdf) · Chain-of-Thought Prompting Elicits Reasoning in Large Language Models · 2023-01-10 · 43 页 · [来源](https://arxiv.org/abs/2201.11903v6)
+- [2203.11171v4](pdf/2203.11171.pdf) · Self-Consistency Improves Chain of Thought Reasoning in Language Models · 2023-03-07 · 24 页 · [来源](https://arxiv.org/abs/2203.11171v4)
+- [2302.04761v1](pdf/2302.04761.pdf) · Toolformer: Language Models Can Teach Themselves to Use Tools · 2023-02-09 · 17 页 · [来源](https://arxiv.org/abs/2302.04761v1)
+- [2303.11366v4](pdf/2303.11366.pdf) · Reflexion: Language Agents with Verbal Reinforcement Learning · 2023-10-10 · 19 页 · [来源](https://arxiv.org/abs/2303.11366v4)
+- [2305.10601v2](pdf/2305.10601.pdf) · Tree of Thoughts: Deliberate Problem Solving with Large Language Models · 2023-12-03 · 14 页 · [来源](https://arxiv.org/abs/2305.10601v2)
+- [2205.11916v4](pdf/2205.11916.pdf) · Large Language Models are Zero-Shot Reasoners · 2023-01-29 · 42 页 · [来源](https://arxiv.org/abs/2205.11916v4)

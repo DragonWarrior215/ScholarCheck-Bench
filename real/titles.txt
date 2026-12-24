@@ -1,0 +1,24 @@
+LoRA: Low-Rank Adaptation of Large Language Models
+QLoRA: Efficient Finetuning of Quantized LLMs
+Prefix-Tuning: Optimizing Continuous Prompts for Generation
+The Power of Scale for Parameter-Efficient Prompt Tuning
+AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning
+Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+Dense Passage Retrieval for Open-Domain Question Answering
+REALM: Retrieval-Augmented Language Model Pre-Training
+Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering
+Attention Is All You Need
+BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+RoBERTa: A Robustly Optimized BERT Pretraining Approach
+Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale
+Training data-efficient image transformers & distillation through attention
+Swin Transformer: Hierarchical Vision Transformer using Shifted Windows
+Learning Transferable Visual Models From Natural Language Supervision
+ReAct: Synergizing Reasoning and Acting in Language Models
+Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+Self-Consistency Improves Chain of Thought Reasoning in Language Models
+Toolformer: Language Models Can Teach Themselves to Use Tools
+Reflexion: Language Agents with Verbal Reinforcement Learning
+Tree of Thoughts: Deliberate Problem Solving with Large Language Models
+Large Language Models are Zero-Shot Reasoners

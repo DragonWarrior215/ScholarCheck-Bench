@@ -1,0 +1,8 @@
+{
+ "A01":{"ranked":["P01.v1","P02.v1"],"evidence":["P01.v1:S1"]},
+ "D01":{"paper":"P01.v1","axes":{"problem":"match","mechanism":"match","insight":"match","domain":"match"},"evidence":["P01.v1:S1","P01.v1:S2"]},
+ "D02":{"paper":"P01.v1","axes":{"problem":"differ","mechanism":"match","insight":"match","domain":"differ"},"evidence":["P01.v1:S1","P01.v1:S2"]},
+ "E01":{"label":"contradict","evidence":["P01.v1:T1","P01.v1:F1"]},
+ "E02":{"label":"support","evidence":["P01.v1:T1","P01.v1:F1"]},
+ "E03":{"label":"insufficient","evidence":["P02.v1:T1"]}
+}
