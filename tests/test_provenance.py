@@ -241,6 +241,76 @@ class MemberCBatchTests(unittest.TestCase):
                         incomplete = dict(pred, evidence=[r for r in group if r != ref])
                         self.assertFalse(scorer(task, key, incomplete, self.db)['passed'])
 
+    def test_public_schema_and_private_alignment(self):
+        main = _read(BASE / 'gold/keys.json')
+        # A merged manifest may already contain our own batch.
+        used = {r for tid, key in main.items() if tid not in self.tasks
+                for group in key.get('sets', []) for r in group}
+        paragraphs = set()
+        for tid, task in self.tasks.items():
+            with self.subTest(tid=tid):
+                idea = tid == 'D107'
+                key = self.keys[tid]
+                self.assertEqual(task['type'], 'idea' if idea else 'provenance')
+                self.assertEqual(set(task), {'id', 'type', 'limit', 'prompt',
+                                             'paper' if idea else 'paragraphs'})
+                self.assertTrue(task['prompt'].strip() and key['rationale'].strip())
+                self.assertEqual(task['limit'], 2 if idea else 3)
+                self.assertIn(self.good[tid]['evidence'], key['sets'])
+                for example in (self.good[tid], self.bad[tid]):
+                    expected = {'paper', 'axes', 'evidence'} if idea else {'sources', 'evidence'}
+                    self.assertEqual(set(example), expected)
+                refs = {r for group in key['sets'] for r in group}
+                self.assertFalse(used & refs)
+                used.update(refs)
+                for ref in refs:
+                    self.assertTrue(self.db.spans[ref].strip())
+                if not idea:
+                    values = task['paragraphs']
+                    self.assertEqual(list(values), [f'p{i+1}' for i in range(len(values))])
+                    for body in values.values():
+                        self.assertNotIn(body, paragraphs)
+                        paragraphs.add(body)
+                        self.assertNotRegex(body, r'[A-Za-z0-9]|工单|排班|租户|夜班|工作日')
+
+    def test_evidence_scope_and_claim_anchors(self):
+        # Check the snapshot independently of the reference predictions.
+        anchors = {
+            'C104': [(1, 'quantization constants'), (1, 'prompt ensembling')],
+            'C105': [(4, 'IsNext'), (4, 'aggregate sequence representation')],
+            'C106': [(4, 'disambiguation pages'), (4, 'document encoder (and index) fixed'),
+                     (4, '250 word pieces')],
+            'C107': [(4, 'symmetric cross entropy'), (4, 'only a linear projection')],
+            'C108': [],
+            'C109': [(4, 'pre-defined heuristic'), (4, 'interrupt the decoding'),
+                     (4, 'sparse reward signal')],
+            'C110': [(8, 'varying T'), (16, 'varying T'), (4, 'Vote across states')],
+            'D107': [(5, 'cyclic-shifting'), (5, 'semantic segmentation')],
+        }
+        for tid, checks in anchors.items():
+            refs = {r for group in self.keys[tid]['sets'] for r in group}
+            matched = set()
+            for page, phrase in checks:
+                hits = {r for r in refs if f':p{page:03}b' in r and phrase in self.db.spans[r]}
+                self.assertEqual(len(hits), 1, (tid, phrase))
+                matched.update(hits)
+            self.assertEqual(matched, refs)
+
+    def test_all_negative_paragraphs_and_misplaced_sources(self):
+        for tid, row in self.reference['results'].items():
+            task, key = self.tasks[tid], self.keys[tid]
+            self.assertEqual(row['false_alarms'], 0)
+            for pid, papers in key['sources'].items():
+                with self.subTest(tid=tid, pid=pid):
+                    replacements = [] if papers else list(self.db.docs)
+                    sources = dict(key['sources'], **{pid: replacements})
+                    pred = dict(self.good[tid], sources=sources)
+                    changed = score(task, key, pred, self.db)
+                    self.assertNotIn('error', changed)
+                    self.assertFalse(changed['passed'])
+                    self.assertEqual(changed['false_alarms'], int(not papers))
+                    self.assertEqual(changed['correct'], row['correct'] - len(papers))
+
     def test_reference_pairs_and_negatives(self):
         report = self.reference
         self.assertEqual((report['passed'], report['invalid']), (7, 0))
@@ -262,12 +332,18 @@ class MemberCBatchTests(unittest.TestCase):
     def test_alternative_block_must_support_the_claim(self):
         key = self.keys['C110']
         self.assertEqual(len(key['sets']), 2)
-        # The first-page introduction's car example lacks the sampling rule.
-        pred = dict(self.good['C110'], evidence=['2203.11171v4:p001b009', '2305.10601v2:p001b010'])
-        row = score(self.tasks['C110'], key, pred, self.db)
-        self.assertEqual(row['f1'], 1)
-        self.assertFalse(row['evidence_ok'])
-        self.assertFalse(row['passed'])
+        # Same papers, but only defaults, a generic caption or out-of-scope abstracts.
+        for refs in [
+            ['2203.11171v4:p004b008', '2305.10601v2:p004b001'],
+            ['2203.11171v4:p008b018', '2305.10601v2:p004b001'],
+            ['2203.11171v4:p001b006', '2305.10601v2:p001b010'],
+            [*key['sets'][0], '2203.11171v4:p001b006'],
+        ]:
+            pred = dict(self.good['C110'], evidence=refs)
+            row = score(self.tasks['C110'], key, pred, self.db)
+            self.assertEqual(row['f1'], 1)
+            self.assertFalse(row['evidence_ok'])
+            self.assertFalse(row['passed'])
 
     def test_wrong_predictions_are_valid_but_fail(self):
         report = self.wrong
