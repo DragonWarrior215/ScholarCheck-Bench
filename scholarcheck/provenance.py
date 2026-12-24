@@ -37,14 +37,19 @@ def _metrics(correct, retrieved, relevant, false_alarms, negatives):
 
 def score(task, gold, pred, corpus):
     """Validate the key first. Invalid answers get no pair credit."""
-    paragraphs = task['paragraphs']
-    if task['type'] != 'provenance' or not isinstance(paragraphs, dict) or not paragraphs:
+    paragraphs = task.get('paragraphs')
+    if task.get('type') != 'provenance' or not isinstance(paragraphs, dict) or not paragraphs:
         raise ValueError('expected a provenance task with paragraphs')
-    target = _pairs(gold['sources'], paragraphs, corpus)
+    limit = task.get('limit')
+    if type(limit) is not int or limit < 0:
+        raise ValueError('expected a non-negative integer evidence limit')
+    if not isinstance(gold, dict):
+        raise ValueError('expected a provenance key')
+    target = _pairs(gold.get('sources'), paragraphs, corpus)
     papers = {p for _, p in target}
-    groups = gold['sets']
+    groups = gold.get('sets')
     if (not isinstance(groups, list) or not groups
-            or any(_evidence(g, task['limit'], corpus) != papers for g in groups)):
+            or any(_evidence(g, limit, corpus) != papers for g in groups)):
         raise ValueError('each gold evidence set must cover exactly the target papers')
 
     try:
@@ -52,15 +57,17 @@ def score(task, gold, pred, corpus):
             raise ValueError('expected object')
         found = _pairs(pred.get('sources'), paragraphs, corpus)
         refs = pred.get('evidence')
-        cited = _evidence(refs, task['limit'], corpus)
+        cited = _evidence(refs, limit, corpus)
     except ValueError as exc:
         return dict(passed=False, error=str(exc), evidence_ok=False,
                     **_metrics(0, 0, len(target), 0, 0))
 
     negative = paragraphs.keys() - {i for i, _ in target}
     alarms = negative & {i for i, _ in found}
-    evidence_ok = cited == {p for _, p in found} and contains_evidence(
-        set(refs), [set(group) for group in groups])
+    # An empty gold group is a subset of any submission, even a false alarm.
+    predicted_papers = {p for _, p in found}
+    evidence_ok = (papers == cited == predicted_papers
+                   and contains_evidence(set(refs), [set(group) for group in groups]))
     return dict(passed=found == target and evidence_ok, evidence_ok=evidence_ok,
                 **_metrics(len(target & found), len(found), len(target), len(alarms), len(negative)))
 

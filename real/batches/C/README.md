@@ -25,6 +25,13 @@ python -X utf8 -m scholarcheck.provenance real/batches/C/examples/wrong.json
 python -X utf8 -m unittest discover -s tests -v
 ```
 
+前两条命令仅统计 7 道溯源题。完整测试中的 `MemberCBatchTests` 另用现有 `scholarcheck.evaluation.score` 检查 D107 的论文、四轴与证据。D107 作答遵循 [真实题协议](../../FORMAT.md) 的 `idea` 格式。
+
+| 样例 | 溯源严格通过 | 配对正确 / 预测 / 目标 | 微平均 P / R / F1 | 误报负段 / 负段 | D107 正确轴数 | D107 严格通过 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `reference.json` | 7/7 | 14 / 14 / 14 | 1 / 1 / 1 | 0/5 | 4/4 | 是 |
+| `wrong.json` | 0/7 | 9 / 16 / 14 | 0.5625 / 0.6429 / 0.6000 | 4/5 | 3/4 | 否 |
+
 只向作答方提供公开题目、作答协议和固定版本语料。下文、`gold/` 和 `examples/` 供内部验收使用。
 
 ## 构造与验收
@@ -46,7 +53,7 @@ python -X utf8 -m unittest discover -s tests -v
 
 ## 评分与集成
 
-- `scholarcheck.provenance.score(task, gold, pred, corpus)` 接收单题。`gold.sources` 与作答同形，`sets` 中每组须覆盖该题全部目标论文。纯负例用 `[[]]`。组内证据必须全部命中，多组任选其一。证据所属论文集合还必须等于预测来源的并集。
+- `scholarcheck.provenance.score(task, gold, pred, corpus)` 接收单题。`gold.sources` 与作答同形，`sets` 中每组须覆盖该题全部目标论文。组内证据必须全部命中，多组任选其一。`evidence_ok` 要求证据所属论文集合、预测来源并集、目标论文集合三者相等。纯负例用 `[[]]`，只接受空证据。配对得分独立计算，C105 漏交一个块时 F1 仍为 1，严格判定失败。
 - `evaluate(corpus, predictions, root)` 只统计批次内的 `provenance` 题。命令行可用 `--batch` 指向其他批次。按题号、段落和论文版本累计配对数再算微平均，分母为零时 P、R、F1 记零。纯负例答对仍严格通过。
 - 误报率按负段统计。一个无来源段落被赋予任意数量的来源只计一次误报。没有可评的负段时返回 `null`。漏答或格式无效计入 `invalid`，保留目标对数，严格失败，不作为已判定负段。显式填写空数组属于有效预测。
 - 合并入口应在原有的非空证据组校验前分派溯源题，以保留纯负例。未知题号与重复 JSON 键拒收。

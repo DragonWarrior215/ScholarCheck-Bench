@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from scholarcheck.__main__ import unique
+from scholarcheck.evaluation import score as score_idea
 from scholarcheck.provenance import evaluate, score
 from scholarcheck.real import BASE, load
 
@@ -45,7 +46,10 @@ class ProvenanceTests(unittest.TestCase):
     def test_all_negative_and_no_negative(self):
         self.gold = dict(sources={'x': [], 'y': []}, sets=[[]])
         self.assertTrue(self.check([], [], [])['passed'])
-        self.assertEqual(self.check([], ['A'], ['A:1'])['false_positive_rate'], 0.5)
+        wrong = self.check([], ['A'], ['A:1'])
+        self.assertEqual(wrong['false_positive_rate'], 0.5)
+        self.assertFalse(wrong['evidence_ok'])
+        self.assertFalse(self.check([], [], ['A:1'])['passed'])
         self.gold = dict(sources={'x': ['A'], 'y': ['A']}, sets=[['A:1']])
         row = self.check(['A'], ['A'], ['A:1'])
         self.assertTrue(row['passed'])
@@ -85,6 +89,21 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"C1": {}, "C1": {}}', object_pairs_hook=unique)
 
+    def test_invalid_task_or_key_is_not_a_prediction_error(self):
+        for limit in (-1, True, 2.5, None):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                score(dict(self.task, limit=limit), self.gold, None, self.db)
+        for gold in ({}, dict(self.gold, sets=[]), dict(self.gold, sets=[['A:1', 'B:1'], []])):
+            with self.subTest(gold=gold), self.assertRaises(ValueError):
+                score(self.task, gold, None, self.db)
+
+    def test_extra_paper_cannot_validate_its_own_evidence(self):
+        self.gold = dict(sources={'x': ['A'], 'y': []}, sets=[['A:1']])
+        row = self.check(['A'], ['B'], ['A:1', 'B:1'])
+        self.assertFalse(row['evidence_ok'])
+        self.assertEqual(row['false_alarms'], 1)
+        self.assertTrue(self.check(['A'], [], ['A:1', 'A:2'])['passed'])
+
     def test_micro_average_and_missing_in_mixed_batch(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -107,17 +126,89 @@ class ProvenanceTests(unittest.TestCase):
                 evaluate(self.db, {'unknown': {}}, root)
 
 
-class PilotTests(unittest.TestCase):
-    def test_c104(self):
-        db = load()
+class MemberCBatchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = load()
         batch = BASE / 'batches/C'
-        def result(name):
-            raw = (batch / 'examples' / name).read_text(encoding='utf-8')
-            return evaluate(db, json.loads(raw, object_pairs_hook=unique), batch)['results']['C104']
 
-        self.assertTrue(result('reference.json')['passed'])
-        wrong = result('wrong.json')
-        self.assertFalse(wrong['passed'])
-        self.assertTrue(wrong['evidence_ok'])
-        self.assertEqual(wrong['f1'], 0.5)
-        self.assertEqual(wrong['false_positive_rate'], 1)
+        def read(name):
+            return json.loads((batch / name).read_text(encoding='utf-8'), object_pairs_hook=unique)
+
+        cls.tasks = {t['id']: t for t in read('tasks/public.json')}
+        cls.keys = read('gold/keys.json')
+        cls.good = read('examples/reference.json')
+        cls.bad = read('examples/wrong.json')
+        cls.reference = evaluate(cls.db, cls.good, batch)
+        cls.wrong = evaluate(cls.db, cls.bad, batch)
+
+    def test_batch_coverage_and_alternative_evidence(self):
+        provenance = {f'C{i}' for i in range(104, 111)}
+        self.assertEqual(set(self.reference['results']), provenance)
+        for data in (self.tasks, self.keys, self.good, self.bad):
+            self.assertEqual(set(data), provenance | {'D107'})
+        for tid, task in self.tasks.items():
+            key = self.keys[tid]
+            scorer = score if tid in provenance else score_idea
+            for group in key['sets']:
+                with self.subTest(tid=tid, group=group):
+                    pred = dict(self.good[tid], evidence=group)
+                    self.assertTrue(scorer(task, key, pred, self.db)['passed'])
+                    for ref in group:
+                        incomplete = dict(pred, evidence=[r for r in group if r != ref])
+                        self.assertFalse(scorer(task, key, incomplete, self.db)['passed'])
+
+    def test_reference_pairs_and_negatives(self):
+        report = self.reference
+        self.assertEqual((report['passed'], report['invalid']), (7, 0))
+        self.assertEqual((report['correct'], report['retrieved'], report['relevant']), (14, 14, 14))
+        self.assertEqual((report['f1'], report['negatives'], report['false_positive_rate']), (1, 5, 0))
+        self.assertTrue(report['results']['C108']['passed'])
+        self.assertEqual(report['results']['C109']['correct'], 3)
+
+    def test_missing_negative_task_is_not_an_explicit_empty_answer(self):
+        partial = self.good.copy()
+        del partial['C108']
+        report = evaluate(self.db, partial, BASE / 'batches/C')
+        self.assertEqual(report['results']['C108']['error'], 'missing')
+        self.assertEqual((report['passed'], report['invalid'], report['negatives']), (6, 1, 3))
+        self.assertEqual(report['f1'], 1)
+
+    def test_alternative_block_must_support_the_claim(self):
+        key = self.keys['C110']
+        self.assertEqual(len(key['sets']), 2)
+        # The first-page introduction's car example lacks the sampling rule.
+        pred = dict(self.good['C110'], evidence=['2203.11171v4:p001b009', '2305.10601v2:p001b010'])
+        row = score(self.tasks['C110'], key, pred, self.db)
+        self.assertEqual(row['f1'], 1)
+        self.assertFalse(row['evidence_ok'])
+        self.assertFalse(row['passed'])
+
+    def test_wrong_predictions_are_valid_but_fail(self):
+        report = self.wrong
+        self.assertEqual((report['passed'], report['invalid']), (0, 0))
+        self.assertEqual((report['correct'], report['retrieved'], report['relevant']), (9, 16, 14))
+        self.assertAlmostEqual(report['f1'], 0.6)
+        self.assertEqual(report['false_positive_rate'], 4 / 5)
+        rows = report['results']
+        self.assertEqual(rows['C104']['f1'], 0.5)
+        self.assertEqual(rows['C104']['false_positive_rate'], 1)
+        self.assertEqual(rows['C105']['f1'], 1)
+        self.assertFalse(rows['C105']['evidence_ok'])
+        self.assertEqual(rows['C106']['recall'], 2 / 3)
+        self.assertEqual(rows['C107']['false_alarms'], 1)
+        self.assertEqual(rows['C108']['false_alarms'], 2)
+        self.assertFalse(rows['C108']['evidence_ok'])
+        for tid in ('C104', 'C109', 'C110'):
+            self.assertTrue(rows[tid]['evidence_ok'])
+            self.assertLess(rows[tid]['f1'], 1)
+
+    def test_d107_uses_existing_idea_scorer(self):
+        task, key = self.tasks['D107'], self.keys['D107']
+        self.assertEqual(task['paper'], key['paper'])
+        self.assertTrue(score_idea(task, key, self.good['D107'], self.db)['passed'])
+        row = score_idea(task, key, self.bad['D107'], self.db)
+        self.assertFalse(row['passed'])
+        self.assertTrue(row['paper_ok'] and row['evidence_ok'])
+        self.assertEqual(row['axis_accuracy'], 0.75)
+        self.assertFalse(row['axes']['mechanism'])
