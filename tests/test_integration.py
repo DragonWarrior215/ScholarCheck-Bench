@@ -203,6 +203,8 @@ class BatchTests(unittest.TestCase):
         ids = {task['id'] for task in self.tasks}
         self.assertEqual(ids, set(self.keys))
         for task in self.tasks:
+            if task['type'] != 'fields':
+                continue
             gold = self.keys[task['id']]
             self.assertEqual(set(gold['fields']), set(task['fields']))
             for field in gold['fields'].values():

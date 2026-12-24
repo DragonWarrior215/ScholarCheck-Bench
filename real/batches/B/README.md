@@ -76,3 +76,15 @@ B105 取 PEFT 族（Prefix-Tuning 2101.00190v1 / AdaLoRA 2303.10512v2 / Prompt T
 - `evaluate(corpus, predictions, root)` 只统计批次内的 `fields` 题。按题目与字段累计正确数再算微
   平均，分母为零时 P、R、F1 记零。漏答或格式无效计入 `invalid`，严格失败。合并入口应在原有
   非空证据组校验前分派 `fields` 题，以保留纯负例。未知题号与重复 JSON 键拒收。
+
+## C101–C103 文本溯源题
+
+C101–C103 为 `provenance` 题型，按 [溯源作答格式](FORMAT.md) 的 `sources` 格式作答，由组员 C 维护
+的 `scholarcheck.provenance` 评分（本批临时取 `origin/work/C` 的模块验证，不纳入本分支）。
+C101 拼接 BERT 与 RoBERTa 摘要、C102 拼接 ViT 与 DeiT、C103 拼接 Transformer 与 T5，各配一个
+无来源负段。
+
+| 作答 | 严格通过 | 配对正确/目标 | 误报负段 |
+| --- | --- | --- | --- |
+| 参考作答 | 3 / 3 | 6 / 6 | 0 |
+| 错例（挪来源、漏一篇、证据不全） | 0 / 3 | 4 / 6 | 1 |
