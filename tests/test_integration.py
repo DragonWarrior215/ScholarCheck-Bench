@@ -174,7 +174,9 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(report['passed'], 0)
         self.assertEqual(report['invalid'], 0)
         row = report['results']['B101']
-        self.assertFalse(row['fields']['lora_vram_reduction']['unit_ok'])
+        self.assertFalse(row['fields']['lora_param_budget']['unit_ok'])
+        self.assertFalse(row['fields']['lora_throughput_gain']['value_ok'])
+        self.assertTrue(row['fields']['qlora_dq_bits']['evidence_ok'])
         self.assertEqual(row['false_alarms'], 1)
 
     def test_gold_evidence_exists(self):

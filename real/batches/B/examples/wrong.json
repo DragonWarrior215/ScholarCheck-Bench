@@ -1,31 +1,31 @@
 {
   "B101": {
     "fields": {
-      "lora_param_reduction": {
+      "lora_throughput_gain": {
         "sources": ["2106.09685v2"],
-        "value": 10000,
-        "unit": "倍",
-        "evidence": ["2106.09685v2:p001b004"]
+        "value": 43.1,
+        "unit": "tokens/s",
+        "evidence": ["2106.09685v2:p005b010"]
       },
-      "lora_vram_reduction": {
+      "lora_param_budget": {
         "sources": ["2106.09685v2"],
-        "value": 3,
-        "unit": "GB",
-        "evidence": ["2106.09685v2:p001b004"]
+        "value": 35,
+        "unit": "MB",
+        "evidence": ["2106.09685v2:p010b003"]
       },
-      "qlora_max_model": {
+      "qlora_dq_bits": {
         "sources": ["2305.14314v1"],
-        "value": 65,
-        "unit": "B",
-        "evidence": ["2305.14314v1:p001b007"]
+        "value": 0.37,
+        "unit": "bit",
+        "evidence": ["2305.14314v1:p002b002"]
       },
-      "qlora_175b_vram_reduction": {
+      "qlora_gpt3_param_ratio": {
         "sources": ["2106.09685v2"],
-        "value": 3,
-        "unit": "倍",
-        "evidence": ["2106.09685v2:p001b004"]
+        "value": 0.01,
+        "unit": "%",
+        "evidence": ["2106.09685v2:p003b011"]
       }
     },
-    "evidence": ["2106.09685v2:p001b004", "2305.14314v1:p001b007"]
+    "evidence": ["2106.09685v2:p005b010", "2106.09685v2:p010b003", "2305.14314v1:p002b002", "2106.09685v2:p003b011"]
   }
 }

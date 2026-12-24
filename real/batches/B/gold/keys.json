@@ -1,28 +1,28 @@
 {
   "B101": {
     "fields": {
-      "lora_param_reduction": {
+      "lora_throughput_gain": {
         "sources": ["2106.09685v2"],
-        "value": 10000,
-        "unit": "倍",
-        "tolerance": 0,
-        "sets": [["2106.09685v2:p001b004"]]
+        "value": 10.6,
+        "unit": "tokens/s",
+        "tolerance": 0.1,
+        "sets": [["2106.09685v2:p005b010"]]
       },
-      "lora_vram_reduction": {
+      "lora_param_budget": {
         "sources": ["2106.09685v2"],
-        "value": 3,
-        "unit": "倍",
+        "value": 18,
+        "unit": "M",
         "tolerance": 0,
-        "sets": [["2106.09685v2:p001b004"]]
+        "sets": [["2106.09685v2:p010b003"]]
       },
-      "qlora_max_model": {
+      "qlora_dq_bits": {
         "sources": ["2305.14314v1"],
-        "value": 65,
-        "unit": "B",
-        "tolerance": 0,
-        "sets": [["2305.14314v1:p001b007"], ["2305.14314v1:p006b017"]]
+        "value": 0.373,
+        "unit": "bit",
+        "tolerance": 0.01,
+        "sets": [["2305.14314v1:p005b002"], ["2305.14314v1:p002b002"]]
       },
-      "qlora_175b_vram_reduction": {
+      "qlora_gpt3_param_ratio": {
         "sources": [],
         "value": null,
         "unit": null,
@@ -30,6 +30,6 @@
         "sets": [[]]
       }
     },
-    "rationale": "LoRA 摘要报告相对 GPT-3 175B 全量微调，可训练参数减少 10,000 倍、相对 Adam 全量微调 GPU 显存需求减少 3 倍，两项同出一句（2106.09685v2:p001b004），证据可跨字段复用只计一条。QLoRA 摘要报告单张 48GB GPU 可微调 65B 模型（2305.14314v1:p001b007），p006b017 也记 65B 在单张 48GB GPU 上，作为可接受替代证据。QLoRA 未在 GPT-3 175B 上报告显存节省倍数——其显存结论基于 LLaMA 7B–65B，与 LoRA 的 175B 结论不在同一骨干，故 f4 为不可比负字段。数值均为论文直接给出的精确整数，容差 0。"
+    "rationale": "f1 需从 2106.09685v2:p005b010 抽出全量微调 32.5 tokens/s 与 LoRA 43.1 tokens/s 两个数字再相减得 10.6，原文未直接给出差值。f2 的预算是 18M（p010b003），同句另有 35MB 存储量作为单位陷阱。f3 的 Double Quantization 每参数省 0.373 bit（p005b002），摘要 p002b002 写约 0.37 bit，二者在容差内作为可接受替代证据。f4 为不可比负字段：QLoRA 的显存/参数结论都在 LLaMA 7B–65B 上，未在 GPT-3 175B 上报告可训练参数占比；LoRA 的 0.01%（p003b011）与 QLoRA 的 0.2%（p004b001，7B LLaMA）均为诱饵。"
   }
 }
