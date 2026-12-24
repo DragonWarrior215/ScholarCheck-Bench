@@ -36,6 +36,9 @@ def _evidence(refs, limit, corpus):
 def _validate(task, gold, corpus):
     if not isinstance(task, dict) or task.get('type') != 'provenance':
         raise ValueError('expected a provenance task')
+    if ('id' in task and not _identifier(task['id'])) or (
+            'prompt' in task and (not isinstance(task['prompt'], str) or not task['prompt'].strip())):
+        raise ValueError('invalid task ID or prompt')
     paragraphs = task.get('paragraphs')
     if (not isinstance(paragraphs, dict) or not paragraphs
             or any(not _identifier(pid) or not isinstance(body, str) or not body.strip()
@@ -71,6 +74,16 @@ def _metrics(correct, retrieved, relevant, false_alarms, negatives, total_negati
                 if total_negatives else None)
 
 
+def _declared_pairs(pred, paragraphs):
+    """Keep identifiable claims on invalid rows without awarding any credit."""
+    sources = pred.get('sources') if isinstance(pred, dict) else None
+    if not isinstance(sources, dict):
+        return set()
+    return {(pid, paper) for pid, papers in sources.items()
+            if pid in paragraphs and isinstance(papers, list)
+            for paper in papers if isinstance(paper, str) and paper.strip()}
+
+
 def score(task, gold, pred, corpus):
     """Validate the key first. Invalid answers get no pair credit."""
     target, papers, groups = _validate(task, gold, corpus)
@@ -83,8 +96,12 @@ def score(task, gold, pred, corpus):
         refs = pred['evidence']
         cited = _evidence(refs, task['limit'], corpus)
     except ValueError as exc:
+        # A broken citation must not erase existing false positives. Other
+        # negatives on an invalid row remain unscored, never true negatives.
+        declared = _declared_pairs(pred, paragraphs)
+        alarms = len(negative & {pid for pid, _ in declared})
         return dict(passed=False, error=str(exc), evidence_ok=False,
-                    **_metrics(0, 0, len(target), 0, 0, len(negative)))
+                    **_metrics(0, len(declared), len(target), alarms, alarms, len(negative)))
 
     alarms = negative & {i for i, _ in found}
     predicted_papers = {p for _, p in found}

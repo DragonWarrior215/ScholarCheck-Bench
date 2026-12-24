@@ -1,8 +1,10 @@
 import io
 import json
+import runpy
 import sys
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
+from itertools import combinations, product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -125,7 +127,9 @@ class ProvenanceTests(unittest.TestCase):
                 row = score(self.task, self.gold, pred, self.db)
                 self.assertIn('error', row)
                 self.assertFalse(row['passed'] or row['evidence_ok'])
-                self.assertEqual((row['correct'], row['retrieved'], row['relevant']), (0, 0, 2))
+                self.assertEqual((row['correct'], row['relevant']), (0, 2))
+                expected = 2 if isinstance(pred, dict) and pred.get('sources') == answer['sources'] else 0
+                self.assertEqual(row['retrieved'], expected)
                 self.assertIsNone(row['false_positive_rate'])
                 self.assertEqual(row['negative_coverage'], 0)
                 self.assertEqual(row['negative_failure_rate'], 1)
@@ -134,13 +138,41 @@ class ProvenanceTests(unittest.TestCase):
         self.assertTrue(self.check([], [], [])['passed'])
         self.assertEqual(self.check([], ['A'], [])['negative_failure_rate'], 0.5)
 
+    def test_invalid_row_preserves_declared_pairs_and_alarms_once(self):
+        for y in (['B', 'A'], ['B', 'A', 'A'], ['B', 'A', {}], ['B', 'unknown']):
+            row = self.check(['A'], y, ['bad'])
+            self.assertIn('error', row)
+            self.assertEqual((row['correct'], row['retrieved'], row['relevant']), (0, 3, 2))
+            self.assertEqual((row['false_alarms'], row['negatives']), (1, 1))
+            self.assertEqual(row['negative_failure_rate'], 1)
+
+    def test_exhaustive_small_corpus(self):
+        def subsets(items):
+            return [list(c) for n in range(len(items) + 1) for c in combinations(sorted(items), n)]
+
+        choices = subsets(self.db.docs)
+        for x, y, refs in product(choices, choices, subsets(self.db.spans)):
+            row = self.check(x, y, refs)
+            valid = len(refs) <= 2
+            support = (valid and 'B:1' in refs and len(refs) == 2
+                       and set(x + y) == self.db.docs)
+            self.assertEqual(row['passed'], support and len(x) == 2 and not y)
+            self.assertEqual(row['evidence_ok'], support)
+            self.assertEqual(row['false_alarms'], int(bool(y)))
+            self.assertEqual(row['retrieved'], len(x) + len(y))
+            self.assertAlmostEqual(row['f1'], 2 * len(x) * valid / (2 + len(x) + len(y)))
+            self.assertEqual(row['negative_failure_rate'], int(bool(y) or not valid))
+
     def test_invalid_metadata_and_redundant_groups(self):
         for paragraphs in [None, {}, [], {'': 'x'}, {'x': ' '}, {'x': []}, {1: 'text'}]:
             with self.subTest(paragraphs=paragraphs), self.assertRaises(ValueError):
                 score(dict(self.task, paragraphs=paragraphs), self.gold, {}, self.db)
-        for task in [None, [], {}, dict(self.task, type='idea')]:
+        for task in [None, [], {}, dict(self.task, type='idea'), dict(self.task, id=''),
+                     dict(self.task, prompt=[]), dict(self.task, prompt='  ')]:
             with self.assertRaises(ValueError):
                 score(task, self.gold, {}, self.db)
+        with self.assertRaises(ValueError):
+            score(self.task, None, {}, self.db)
         for groups in [[['A:1'], ['A:1', 'A:2']], [['A:1', 'A:2'], ['A:2', 'A:1']],
                        [['A:1', 'A:1']], [['B:1']], [[{}]], [None], 'A:1']:
             gold = dict(sources={'x': ['A'], 'y': []}, sets=groups)
@@ -181,6 +213,19 @@ class ProvenanceTests(unittest.TestCase):
                     _read(path)
             path.write_text('{}', encoding='utf-8-sig')
             self.assertEqual(_read(path), {})
+            with patch('json.loads', side_effect=RecursionError), self.assertRaises(ValueError):
+                _read(path)
+
+    def test_cli_handles_load_errors_without_tracebacks(self):
+        for error in (OSError('private details'), ValueError('corpus snapshot mismatch')):
+            stderr = io.StringIO()
+            with patch.object(sys, 'argv', ['provenance', 'answers.json']), redirect_stderr(stderr), \
+                    patch('scholarcheck.provenance.load', side_effect=error), \
+                    self.assertRaises(SystemExit) as caught:
+                main()
+            self.assertEqual(caught.exception.code, 2)
+            self.assertNotIn('private details', stderr.getvalue())
+            self.assertNotIn('Traceback', stderr.getvalue())
 
     def test_micro_average_and_missing_in_mixed_batch(self):
         with TemporaryDirectory() as tmp:
@@ -328,6 +373,31 @@ class MemberCBatchTests(unittest.TestCase):
         self.assertEqual(report['f1'], 1)
         self.assertEqual(report['negative_coverage'], 3 / 5)
         self.assertEqual(report['negative_failure_rate'], 2 / 5)
+
+    def test_corrupting_negative_evidence_cannot_improve_scores(self):
+        batch = BASE / 'batches/C'
+        answers = dict(self.good, C108=self.bad['C108'])
+        before = evaluate(self.db, answers, batch)
+        answers['C108'] = dict(answers['C108'], evidence=['unknown'])
+        after = evaluate(self.db, answers, batch)
+        self.assertEqual(after['invalid'], 1)
+        for field in ('retrieved', 'precision', 'f1', 'false_alarms', 'false_positive_rate',
+                      'negative_failure_rate'):
+            self.assertEqual(after[field], before[field])
+
+    def test_cli_and_complete_abstention(self):
+        batch = BASE / 'batches/C'
+        stdout = io.StringIO()
+        args = ['provenance', str(batch / 'examples/reference.json'), '--batch', str(batch)]
+        with patch.object(sys, 'argv', args), redirect_stdout(stdout), \
+                patch('scholarcheck.real.load', return_value=self.db), patch.dict(sys.modules):
+            sys.modules.pop('scholarcheck.provenance')
+            runpy.run_module('scholarcheck.provenance', run_name='__main__')
+        self.assertEqual(json.loads(stdout.getvalue()), self.reference)
+        report = evaluate(self.db, {}, batch)
+        self.assertEqual((report['invalid'], report['passed'], report['relevant']), (7, 0, 14))
+        self.assertEqual((report['negative_coverage'], report['negative_failure_rate']), (0, 1))
+        self.assertIsNone(report['false_positive_rate'])
 
     def test_alternative_block_must_support_the_claim(self):
         key = self.keys['C110']
