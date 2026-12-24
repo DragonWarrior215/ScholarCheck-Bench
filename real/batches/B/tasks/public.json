@@ -49,5 +49,18 @@
       "toolformer_humaneval_pass1"
     ],
     "limit": 3
+  },
+  {
+    "id": "B105",
+    "type": "fields",
+    "prompt": "只依据给定的三篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nprefix_table_bleu_gain：Prefix-Tuning 在 table-to-text 上相对 ADAPTER（0.1%）的平均 BLEU 提升。单位候选：BLEU、%。\nprefix_xsum_full_rouge：XSUM 上全量微调的 ROUGE-L 分数。单位候选：ROUGE-L、%。\nprefix_xsum_01_gap：XSUM 上 Prefix-Tuning 在 0.1% 参数下相对全量微调的 ROUGE-L 差距（需由两个分数相减得出）。单位候选：ROUGE-L、%。\nadalora_rte_gain：AdaLoRA 在 RTE、0.3M 参数预算下相对最佳基线的准确率提升百分点。单位候选：百分点、倍。\nprompt_tuning_xsum_rouge：Prompt Tuning 论文在 XSUM 上报告的 ROUGE-L 数值；若该文未报告该基准，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：ROUGE-L、%。",
+    "fields": [
+      "prefix_table_bleu_gain",
+      "prefix_xsum_full_rouge",
+      "prefix_xsum_01_gap",
+      "adalora_rte_gain",
+      "prompt_tuning_xsum_rouge"
+    ],
+    "limit": 4
   }
 ]

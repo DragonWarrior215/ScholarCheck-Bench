@@ -132,5 +132,40 @@
       }
     },
     "evidence": ["2210.03629v3:p001b005", "2303.11366v4:p001b009", "2302.04761v1:p001b010"]
+  },
+  "B105": {
+    "fields": {
+      "prefix_table_bleu_gain": {
+        "sources": ["2101.00190v1"],
+        "value": 4.1,
+        "unit": "BLEU",
+        "evidence": ["2101.00190v1:p006b006"]
+      },
+      "prefix_xsum_full_rouge": {
+        "sources": ["2101.00190v1"],
+        "value": 37.25,
+        "unit": "ROUGE-L",
+        "evidence": ["2101.00190v1:p006b009"]
+      },
+      "prefix_xsum_01_gap": {
+        "sources": ["2101.00190v1"],
+        "value": 1.0,
+        "unit": "ROUGE-L",
+        "evidence": ["2101.00190v1:p006b009"]
+      },
+      "adalora_rte_gain": {
+        "sources": ["2303.10512v2"],
+        "value": 1.8,
+        "unit": "%",
+        "evidence": ["2303.10512v2:p007b047"]
+      },
+      "prompt_tuning_xsum_rouge": {
+        "sources": ["2104.08691v2"],
+        "value": 0.01,
+        "unit": "%",
+        "evidence": ["2104.08691v2:p001b003"]
+      }
+    },
+    "evidence": ["2101.00190v1:p006b006", "2101.00190v1:p006b009", "2303.10512v2:p007b047", "2104.08691v2:p001b003"]
   }
 }

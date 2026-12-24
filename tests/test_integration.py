@@ -193,6 +193,11 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(row4['fields']['react_reflexion_gain_sum']['value_ok'])
         self.assertTrue(row4['fields']['reflexion_humaneval_pass1']['value_ok'])
         self.assertEqual(row4['false_alarms'], 1)
+        row5 = report['results']['B105']
+        self.assertFalse(row5['fields']['prefix_xsum_01_gap']['value_ok'])
+        self.assertFalse(row5['fields']['adalora_rte_gain']['unit_ok'])
+        self.assertTrue(row5['fields']['prefix_xsum_full_rouge']['value_ok'])
+        self.assertEqual(row5['false_alarms'], 1)
 
     def test_gold_evidence_exists(self):
         ids = {task['id'] for task in self.tasks}
