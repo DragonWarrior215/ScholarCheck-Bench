@@ -76,5 +76,49 @@
       }
     },
     "rationale": "f1 需在 DPR 同一句里分辨 k=10 与 k=50：k=10 的 40.8 是带微小损失的较低值，k=50 的 41.5 为最优值（2004.04906v3:p008b027）。f2 REALM 只检索 5 documents（2002.08909v1:p007b053），p006b005 的 top-5 candidates 为可接受替代证据；20 是其他系统检索量的诱饵（p006b004）。f3 为跨论文联合字段：DPR 最多处理 100 passages（p008b027 或 p007b010）除以 REALM 的 5 documents（p007b053 或 p006b005）得 20 倍，须同时引两篇作为 source；两篇各自任选一条合法证据共四种组合均接受。f4 RAG 正确答案不在检索文档中时准确率 11.8%（2005.11401v4:p006b033），0% 为抽取式基线诱饵。f5 为不可比负字段：REALM 只在 NQ、WebQuestions、CuratedTREC 三个基准上评测，未报告 TriviaQA；DPR 表里的 ORQA TriviaQA 数字为诱饵。"
+  },
+  "B103": {
+    "fields": {
+      "sc_gsm8k_gain": {
+        "sources": ["2203.11171v4"],
+        "value": 17.9,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2203.11171v4:p001b006"]]
+      },
+      "zscot_gsm8k_gain": {
+        "sources": ["2205.11916v4"],
+        "value": 30.3,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2205.11916v4:p001b008"], ["2205.11916v4:p002b017"], ["2205.11916v4:p006b059"]]
+      },
+      "tot_game24_gain": {
+        "sources": ["2305.10601v2"],
+        "value": 70,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2305.10601v2:p001b010"], ["2305.10601v2:p006b026"]]
+      },
+      "zscot_vs_sc_gsm8k_gap": {
+        "sources": ["2205.11916v4", "2203.11171v4"],
+        "value": 12.4,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [
+          ["2205.11916v4:p001b008", "2203.11171v4:p001b006"],
+          ["2205.11916v4:p002b017", "2203.11171v4:p001b006"],
+          ["2205.11916v4:p006b059", "2203.11171v4:p001b006"]
+        ]
+      },
+      "react_gsm8k_gain": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1 Self-Consistency 摘要给出 GSM8K +17.9%（2203.11171v4:p001b006），摘要还列了 SVAMP 11.0、AQuA 12.2 等为诱饵。f2 需由摘要 40.7% 与 10.4% 相减得 30.3 百分点（2205.11916v4:p001b008），p002b017、p006b059 也给出这两个数作为替代证据。f3 ToT 摘要 74% 与 4% 相减得 70 百分点（2305.10601v2:p001b010），p006b026 也记 b=5 的 74% 与 CoT 4.0%。f4 为跨论文联合：30.3-17.9=12.4，需同时引 Zero-shot-CoT 与 Self-Consistency 两篇。f5 为不可比负字段：ReAct 只评 HotpotQA、Fever、ALFWorld、WebShop，未评 GSM8K。"
   }
 }

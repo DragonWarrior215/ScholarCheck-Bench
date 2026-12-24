@@ -23,5 +23,18 @@
       "realm_triviaqa_gain"
     ],
     "limit": 4
+  },
+  {
+    "id": "B103",
+    "type": "fields",
+    "prompt": "只依据给定的四篇固定版本论文（推理策略族）逐字段作答。每个字段给出 sources（版本化论文 ID，可能多篇）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nsc_gsm8k_gain：Self-Consistency 摘要报告的 GSM8K 绝对提升百分点。单位候选：百分点、倍。\nzscot_gsm8k_gain：Zero-shot-CoT 在 GSM8K 上的绝对提升百分点（需由摘要的两个准确率相减得出）。单位候选：百分点、倍。\ntot_game24_gain：Tree of Thoughts 在 Game of 24 上相对 GPT-4 chain-of-thought 的成功率提升百分点。单位候选：百分点、倍。\nzscot_vs_sc_gsm8k_gap：Zero-shot-CoT 的 GSM8K 绝对提升比 Self-Consistency 多多少个百分点（需同时给出两篇作为 source）。单位候选：百分点、倍。\nreact_gsm8k_gain：ReAct 摘要报告的 GSM8K 绝对提升百分点；若该文未报告该基准，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：百分点、倍。",
+    "fields": [
+      "sc_gsm8k_gain",
+      "zscot_gsm8k_gain",
+      "tot_game24_gain",
+      "zscot_vs_sc_gsm8k_gap",
+      "react_gsm8k_gain"
+    ],
+    "limit": 4
   }
 ]
