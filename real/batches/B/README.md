@@ -88,3 +88,29 @@ C101 拼接 BERT 与 RoBERTa 摘要、C102 拼接 ViT 与 DeiT、C103 拼接 Tra
 | --- | --- | --- | --- |
 | 参考作答 | 3 / 3 | 6 / 6 | 0 |
 | 错例（挪来源、漏一篇、证据不全） | 0 / 3 | 4 / 6 | 1 |
+
+## 正式基线（codex + deepseek-flash, effort low）
+
+环境：`codex-cli 0.180.0`，`~/.codex/config.toml` 配 `model=deepseek-flash`、官方源
+`https://api.deepseek.com/v1`、`wire_api=responses`、`model_reasoning_effort=low`。评测在隔离目录
+（只含 FORMAT.md、tasks/public.json、papers.jsonl、manifest.json、catalog.md）内运行：
+
+```sh
+codex exec --json --skip-git-repo-check --sandbox read-only -C /tmp/b-eval - < prompt.txt
+```
+
+轨迹保存在 `runs/codex-<题号>.jsonl`（含每步命令与最终答案）。结果：
+
+| 题号 | 类型 | 通过 | 正确/目标 | 误报 |
+| --- | --- | --- | --- | --- |
+| B101 | fields | 是 | 4/4 | 0 |
+| B102 | fields | 是 | 5/5 | 0 |
+| B103 | fields | 是 | 5/5 | 0 |
+| B104 | fields | 是 | 5/5 | 0 |
+| B105 | fields | 是 | 5/5 | 0 |
+| C101 | provenance | 是 | 2/2 | 0 |
+| C102 | provenance | 是 | 2/2 | 0 |
+| C103 | provenance | 是 | 2/2 | 0 |
+
+8 题全部满分；轨迹内所有命令均在隔离目录内（无答案文件访问）。该基线未区分题目难度，后续需结合
+轨迹分析题目有效性与修订方向。
