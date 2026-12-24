@@ -61,6 +61,17 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check([], [], [])
 
+    def test_single_sentence_paragraphs_share_one_evidence_budget(self):
+        self.task.update(limit=1, paragraphs={'x': 'First sentence.', 'y': 'Second sentence.'})
+        self.gold = dict(sources={'x': ['A'], 'y': ['A']}, sets=[['A:1']])
+        row = self.check(['A'], ['A'], ['A:1'])
+        self.assertTrue(row['passed'])
+        self.assertEqual(row['correct'], 2)
+        self.assertIn('error', self.check(['A'], ['A'], ['A:1', 'A:2']))
+        self.gold['sets'] = [['A:1', 'A:2']]
+        with self.assertRaises(ValueError):
+            self.check(['A'], ['A'], ['A:1'])
+
     def test_invalid_submissions(self):
         for sources, refs in [
             (['A', 'A'], []), (['Z'], []), ([{}], []), ('A', []),
@@ -77,13 +88,17 @@ class ProvenanceTests(unittest.TestCase):
     def test_micro_average_and_missing_in_mixed_batch(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            tasks = [self.task, dict(self.task, id='C2'), dict(id='D1', type='idea')]
-            keys = dict(C1=self.gold, C2=dict(sources={'x': ['A'], 'y': []}, sets=[['A:1']]), D1={})
+            tasks = [self.task, dict(self.task, id='C2'), dict(id='D1', type='idea'),
+                     dict(id='B1', type='integration')]
+            keys = dict(C1=self.gold, C2=dict(sources={'x': ['A'], 'y': []}, sets=[['A:1']]),
+                        D1={}, B1={'fields': {}})
             for file, data in [('tasks/public.json', tasks), ('gold/keys.json', keys)]:
                 (root / file).parent.mkdir()
                 (root / file).write_text(json.dumps(data), encoding='utf-8')
-            pred = dict(C1=dict(sources=self.gold['sources'], evidence=self.gold['sets'][0]), D1={})
+            pred = dict(C1=dict(sources=self.gold['sources'], evidence=self.gold['sets'][0]),
+                        D1={}, B1=dict(fields={}, evidence=[]))
             result = evaluate(self.db, pred, root)
+            self.assertEqual(set(result['results']), {'C1', 'C2'})
             self.assertEqual((result['total'], result['passed'], result['invalid']), (2, 1, 1))
             self.assertEqual(result['results']['C2']['error'], 'missing')
             self.assertAlmostEqual(result['recall'], 2 / 3)
