@@ -31,5 +31,45 @@
       }
     },
     "rationale": "f1 需从 2106.09685v2:p005b010 抽出全量微调 32.5 tokens/s 与 LoRA 43.1 tokens/s 两个数字再相减得 10.6，原文未直接给出差值。f2 的预算是 18M（p010b003），同句另有 35MB 存储量作为单位陷阱。f3 的 Double Quantization 每参数省 0.373 bit（p005b002），摘要 p002b002 写约 0.37 bit，二者在容差内作为可接受替代证据。f4 为不可比负字段：QLoRA 的显存/参数结论都在 LLaMA 7B–65B 上，未在 GPT-3 175B 上报告可训练参数占比；LoRA 的 0.01%（p003b011）与 QLoRA 的 0.2%（p004b001，7B LLaMA）均为诱饵。"
+  },
+  "B102": {
+    "fields": {
+      "dpr_nq_em_k10": {
+        "sources": ["2004.04906v3"],
+        "value": 40.8,
+        "unit": "%",
+        "tolerance": 0,
+        "sets": [["2004.04906v3:p008b027"]]
+      },
+      "realm_docs": {
+        "sources": ["2002.08909v1"],
+        "value": 5,
+        "unit": "篇",
+        "tolerance": 0,
+        "sets": [["2002.08909v1:p007b053"]]
+      },
+      "dpr_realm_docs_ratio": {
+        "sources": ["2004.04906v3", "2002.08909v1"],
+        "value": 20,
+        "unit": "倍",
+        "tolerance": 0,
+        "sets": [["2004.04906v3:p008b027", "2002.08909v1:p007b053"]]
+      },
+      "rag_nq_oob_accuracy": {
+        "sources": ["2005.11401v4"],
+        "value": 11.8,
+        "unit": "%",
+        "tolerance": 0,
+        "sets": [["2005.11401v4:p006b033"]]
+      },
+      "realm_triviaqa_gain": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1 需在 DPR 同一句里分辨 k=10 与 k=50：k=10 的 40.8 是带微小损失的较低值，k=50 的 41.5 为最优值（2004.04906v3:p008b027）。f2 REALM 只检索 5 documents（2002.08909v1:p007b053），20 是其他系统检索量的诱饵（p006b004）。f3 为跨论文联合字段：DPR 最多处理 100 passages（p008b027）除以 REALM 的 5 documents（p007b053）得 20 倍，须同时引两篇作为 source。f4 RAG 正确答案不在检索文档中时准确率 11.8%（2005.11401v4:p006b033），0% 为抽取式基线诱饵。f5 为不可比负字段：REALM 只在 NQ、WebQuestions、CuratedTREC 三个基准上评测，未报告 TriviaQA；DPR 表里的 ORQA TriviaQA 数字为诱饵。"
   }
 }

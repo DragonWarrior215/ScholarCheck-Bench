@@ -178,6 +178,11 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(row['fields']['lora_throughput_gain']['value_ok'])
         self.assertTrue(row['fields']['qlora_dq_bits']['evidence_ok'])
         self.assertEqual(row['false_alarms'], 1)
+        row2 = report['results']['B102']
+        self.assertFalse(row2['fields']['dpr_nq_em_k10']['value_ok'])
+        self.assertFalse(row2['fields']['dpr_realm_docs_ratio']['sources_ok'])
+        self.assertTrue(row2['fields']['rag_nq_oob_accuracy']['value_ok'])
+        self.assertEqual(row2['false_alarms'], 1)
 
     def test_gold_evidence_exists(self):
         ids = {task['id'] for task in self.tasks}

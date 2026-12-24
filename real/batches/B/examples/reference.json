@@ -27,5 +27,40 @@
       }
     },
     "evidence": ["2106.09685v2:p005b010", "2106.09685v2:p010b003", "2305.14314v1:p005b002"]
+  },
+  "B102": {
+    "fields": {
+      "dpr_nq_em_k10": {
+        "sources": ["2004.04906v3"],
+        "value": 40.8,
+        "unit": "%",
+        "evidence": ["2004.04906v3:p008b027"]
+      },
+      "realm_docs": {
+        "sources": ["2002.08909v1"],
+        "value": 5,
+        "unit": "篇",
+        "evidence": ["2002.08909v1:p007b053"]
+      },
+      "dpr_realm_docs_ratio": {
+        "sources": ["2004.04906v3", "2002.08909v1"],
+        "value": 20,
+        "unit": "倍",
+        "evidence": ["2004.04906v3:p008b027", "2002.08909v1:p007b053"]
+      },
+      "rag_nq_oob_accuracy": {
+        "sources": ["2005.11401v4"],
+        "value": 11.8,
+        "unit": "%",
+        "evidence": ["2005.11401v4:p006b033"]
+      },
+      "realm_triviaqa_gain": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "evidence": []
+      }
+    },
+    "evidence": ["2004.04906v3:p008b027", "2002.08909v1:p007b053", "2005.11401v4:p006b033"]
   }
 }
