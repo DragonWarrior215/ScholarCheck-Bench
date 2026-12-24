@@ -2,7 +2,7 @@
   {
     "id": "B101",
     "type": "fields",
-    "prompt": "只依据给定的两篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nf1 lora_throughput_gain：LoRA 相对 GPT-3 175B 全量微调，单块 V100 的训练吞吐增加量。单位候选：tokens/s、倍。\nf2 lora_param_budget：LoRA 在 GPT-3 175B 上设定的可训练参数预算（按参数个数计）。单位候选：M、MB。\nf3 qlora_dq_bits：QLoRA 的 Double Quantization 平均每个参数节省的位数。单位候选：bit、byte。\nf4 qlora_gpt3_param_ratio：QLoRA 在 GPT-3 175B 上报告的 LoRA 可训练参数占原模型权重的百分比；若该文在该骨干上未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
+    "prompt": "只依据给定的两篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nlora_throughput_gain：LoRA 相对 GPT-3 175B 全量微调，单块 V100 的训练吞吐增加量。单位候选：tokens/s、倍。\nlora_param_budget：LoRA 在 GPT-3 175B 上设定的可训练参数预算（按参数个数计）。单位候选：M、MB。\nqlora_dq_bits：QLoRA 的 Double Quantization 平均每个参数节省的位数。单位候选：bit、byte。\nqlora_gpt3_param_ratio：QLoRA 在 GPT-3 175B 上报告的 LoRA 可训练参数占原模型权重的百分比；若该文在该骨干上未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
     "fields": [
       "lora_throughput_gain",
       "lora_param_budget",
@@ -14,7 +14,7 @@
   {
     "id": "B102",
     "type": "fields",
-    "prompt": "只依据给定的三篇固定版本论文（检索增强族）逐字段作答。每个字段给出 sources（版本化论文 ID，可能多篇）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nf1 dpr_nq_em_k10：DPR 在 Natural Questions 上 k=10 时的精确匹配（EM）分数。单位候选：%、倍。\nf2 realm_docs：REALM 每道题检索的 document 数。单位候选：篇、倍。\nf3 dpr_realm_docs_ratio：DPR 每题可交给读者模型的最多 passage 数，除以 REALM 每题检索的 document 数，得到的倍数（需同时给出两篇作为 source）。单位候选：倍、篇。\nf4 rag_nq_oob_accuracy：RAG 在 Natural Questions 上、正确答案不在任何检索文档中时仍能答对的准确率。单位候选：%、倍。\nf5 realm_triviaqa_gain：REALM 在 TriviaQA 上相对 ORQA 的精确匹配提升（百分点）；若该文未报告该基准结果，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
+    "prompt": "只依据给定的三篇固定版本论文（检索增强族）逐字段作答。每个字段给出 sources（版本化论文 ID，可能多篇）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\ndpr_nq_em_k10：DPR 在 Natural Questions 上 k=10 时的精确匹配（EM）分数。单位候选：%、倍。\nrealm_docs：REALM 每道题检索的 document 数。单位候选：篇、倍。\ndpr_realm_docs_ratio：DPR 每题可交给读者模型的最多 passage 数，除以 REALM 每题检索的 document 数，得到的倍数（需同时给出两篇作为 source）。单位候选：倍、篇。\nrag_nq_oob_accuracy：RAG 在 Natural Questions 上、正确答案不在任何检索文档中时仍能答对的准确率。单位候选：%、倍。\nrealm_triviaqa_gain：REALM 在 TriviaQA 上相对 ORQA 的精确匹配提升（百分点）；若该文未报告该基准结果，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
     "fields": [
       "dpr_nq_em_k10",
       "realm_docs",
