@@ -8,6 +8,10 @@ from .real import BASE, load
 from .vendor.scifact import compute_f1, contains_evidence
 
 
+def _identifier(value):
+    return isinstance(value, str) and bool(value) and value == value.strip() and value.isprintable()
+
+
 def _pairs(sources, paragraphs, corpus):
     if not isinstance(sources, dict) or sources.keys() != paragraphs.keys():
         raise ValueError('expected one source list per paragraph')
@@ -29,17 +33,14 @@ def _evidence(refs, limit, corpus):
     return {ref.split(':')[0] for ref in refs}
 
 
-def _metrics(correct, retrieved, relevant, false_alarms, negatives):
-    counts = dict(correct=correct, retrieved=retrieved, relevant=relevant)
-    return dict(**counts, **compute_f1(counts), false_alarms=false_alarms,
-                negatives=negatives, false_positive_rate=false_alarms / negatives if negatives else None)
-
-
-def score(task, gold, pred, corpus):
-    """Validate the key first. Invalid answers get no pair credit."""
+def _validate(task, gold, corpus):
+    if not isinstance(task, dict) or task.get('type') != 'provenance':
+        raise ValueError('expected a provenance task')
     paragraphs = task.get('paragraphs')
-    if task.get('type') != 'provenance' or not isinstance(paragraphs, dict) or not paragraphs:
-        raise ValueError('expected a provenance task with paragraphs')
+    if (not isinstance(paragraphs, dict) or not paragraphs
+            or any(not _identifier(pid) or not isinstance(body, str) or not body.strip()
+                   for pid, body in paragraphs.items())):
+        raise ValueError('expected non-empty paragraph IDs and texts')
     limit = task.get('limit')
     if type(limit) is not int or limit < 0:
         raise ValueError('expected a non-negative integer evidence limit')
@@ -51,37 +52,77 @@ def score(task, gold, pred, corpus):
     if (not isinstance(groups, list) or not groups
             or any(_evidence(g, limit, corpus) != papers for g in groups)):
         raise ValueError('each gold evidence set must cover exactly the target papers')
+    alternatives = [set(g) for g in groups]
+    for i, group in enumerate(alternatives):
+        if any(other <= group for j, other in enumerate(alternatives) if i != j):
+            raise ValueError('duplicate or redundant gold evidence set')
+    return target, papers, alternatives
 
+
+def _metrics(correct, retrieved, relevant, false_alarms, negatives, total_negatives):
+    counts = dict(correct=correct, retrieved=retrieved, relevant=relevant)
+    # Keep the observed FPR distinct from failures caused by abstention.
+    missed = total_negatives - negatives
+    return dict(**counts, **compute_f1(counts), false_alarms=false_alarms,
+                negatives=negatives, total_negatives=total_negatives,
+                false_positive_rate=false_alarms / negatives if negatives else None,
+                negative_coverage=negatives / total_negatives if total_negatives else None,
+                negative_failure_rate=(false_alarms + missed) / total_negatives
+                if total_negatives else None)
+
+
+def score(task, gold, pred, corpus):
+    """Validate the key first. Invalid answers get no pair credit."""
+    target, papers, groups = _validate(task, gold, corpus)
+    paragraphs = task['paragraphs']
+    negative = {pid for pid, sources in gold['sources'].items() if not sources}
     try:
-        if not isinstance(pred, dict):
-            raise ValueError('expected object')
-        found = _pairs(pred.get('sources'), paragraphs, corpus)
-        refs = pred.get('evidence')
-        cited = _evidence(refs, limit, corpus)
+        if not isinstance(pred, dict) or pred.keys() != {'sources', 'evidence'}:
+            raise ValueError('expected exactly sources and evidence')
+        found = _pairs(pred['sources'], paragraphs, corpus)
+        refs = pred['evidence']
+        cited = _evidence(refs, task['limit'], corpus)
     except ValueError as exc:
         return dict(passed=False, error=str(exc), evidence_ok=False,
-                    **_metrics(0, 0, len(target), 0, 0))
+                    **_metrics(0, 0, len(target), 0, 0, len(negative)))
 
-    negative = paragraphs.keys() - {i for i, _ in target}
     alarms = negative & {i for i, _ in found}
-    # An empty gold group is a subset of any submission, even a false alarm.
     predicted_papers = {p for _, p in found}
+    # Even a real span from the right paper can be outside the requested scope.
+    submitted = set(refs)
     evidence_ok = (papers == cited == predicted_papers
-                   and contains_evidence(set(refs), [set(group) for group in groups]))
+                   and submitted <= set().union(*groups)
+                   and contains_evidence(submitted, groups))
     return dict(passed=found == target and evidence_ok, evidence_ok=evidence_ok,
-                **_metrics(len(target & found), len(found), len(target), len(alarms), len(negative)))
+                **_metrics(len(target & found), len(found), len(target), len(alarms),
+                           len(negative), len(negative)))
+
+
+def _reject_constant(_):
+    raise ValueError('invalid JSON number')
 
 
 def _read(path):
-    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
+    try:
+        return json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique,
+                          parse_constant=_reject_constant)
+    except OSError as exc:
+        raise ValueError('cannot read input or batch file') from exc
+    except RecursionError as exc:
+        raise ValueError('JSON nesting too deep') from exc
 
 
 def evaluate(corpus, predictions, root):
     """Score only provenance tasks in a team batch, pooling pair counts."""
     tasks = _read(root / 'tasks/public.json')
     keys = _read(root / 'gold/keys.json')
+    kinds = ('provenance', 'fields', 'integration', 'idea', 'retrieval', 'citation')
+    if (not isinstance(tasks, list) or not tasks or not isinstance(keys, dict)
+            or any(not isinstance(t, dict) or not _identifier(t.get('id'))
+                   or t.get('type') not in kinds for t in tasks)):
+        raise ValueError('invalid task manifest')
     ids = [task['id'] for task in tasks]
-    if not ids or len(set(ids)) != len(ids) or set(ids) != set(keys):
+    if len(set(ids)) != len(ids) or set(ids) != set(keys):
         raise ValueError('invalid task manifest')
     if not isinstance(predictions, dict) or predictions.keys() - keys.keys():
         raise ValueError('expected predictions keyed by known task IDs')
@@ -97,9 +138,13 @@ def evaluate(corpus, predictions, root):
     if not rows:
         raise ValueError('no provenance tasks in batch')
     totals = {field: sum(row[field] for row in rows.values())
-              for field in ('correct', 'retrieved', 'relevant', 'false_alarms', 'negatives')}
+              for field in ('correct', 'retrieved', 'relevant', 'false_alarms', 'negatives',
+                            'total_negatives')}
+    invalid = sum('error' in r for r in rows.values())
     return dict(total=len(rows), passed=sum(r['passed'] for r in rows.values()),
-                invalid=sum('error' in r for r in rows.values()), results=rows, **_metrics(**totals))
+                invalid=invalid, valid_rate=(len(rows) - invalid) / len(rows),
+                evidence_passed=sum(r['evidence_ok'] for r in rows.values()),
+                results=rows, **_metrics(**totals))
 
 
 def main():
@@ -109,6 +154,8 @@ def main():
     args = parser.parse_args()
     try:
         report = evaluate(load(), _read(args.file), args.batch)
+    except OSError:
+        parser.error('cannot read corpus or manifest')
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2, ensure_ascii=False))

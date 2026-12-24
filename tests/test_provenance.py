@@ -1,12 +1,16 @@
+import io
 import json
+import sys
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from scholarcheck.__main__ import unique
 from scholarcheck.evaluation import score as score_idea
-from scholarcheck.provenance import evaluate, score
+from scholarcheck.provenance import _read, evaluate, main, score
 from scholarcheck.real import BASE, load
 
 
@@ -102,15 +106,89 @@ class ProvenanceTests(unittest.TestCase):
         row = self.check(['A'], ['B'], ['A:1', 'B:1'])
         self.assertFalse(row['evidence_ok'])
         self.assertEqual(row['false_alarms'], 1)
+        self.assertFalse(self.check(['A'], [], ['A:1', 'A:2'])['passed'])
+        self.gold['sets'].append(['A:2'])
         self.assertTrue(self.check(['A'], [], ['A:1', 'A:2'])['passed'])
+
+    def test_partial_alternatives_cannot_be_combined(self):
+        self.db.spans.add('B:2')
+        self.gold['sets'][1] = ['A:2', 'B:2']
+        row = self.check(['A', 'B'], [], ['A:1', 'B:2'])
+        self.assertFalse(row['evidence_ok'])
+        self.assertEqual(row['f1'], 1)
+
+    def test_invalid_answers_do_not_hide_missing_negatives(self):
+        answer = dict(sources=self.gold['sources'], evidence=self.gold['sets'][0])
+        for pred in [None, 0, [], {}, dict(answer, limit=100), dict(answer, evidence=None),
+                     dict(answer, evidence=[{}]), dict(answer, sources={'x': [], 'y': None})]:
+            with self.subTest(pred=pred):
+                row = score(self.task, self.gold, pred, self.db)
+                self.assertIn('error', row)
+                self.assertFalse(row['passed'] or row['evidence_ok'])
+                self.assertEqual((row['correct'], row['retrieved'], row['relevant']), (0, 0, 2))
+                self.assertIsNone(row['false_positive_rate'])
+                self.assertEqual(row['negative_coverage'], 0)
+                self.assertEqual(row['negative_failure_rate'], 1)
+        self.task['limit'] = 0
+        self.gold = dict(sources={'x': [], 'y': []}, sets=[[]])
+        self.assertTrue(self.check([], [], [])['passed'])
+        self.assertEqual(self.check([], ['A'], [])['negative_failure_rate'], 0.5)
+
+    def test_invalid_metadata_and_redundant_groups(self):
+        for paragraphs in [None, {}, [], {'': 'x'}, {'x': ' '}, {'x': []}, {1: 'text'}]:
+            with self.subTest(paragraphs=paragraphs), self.assertRaises(ValueError):
+                score(dict(self.task, paragraphs=paragraphs), self.gold, {}, self.db)
+        for task in [None, [], {}, dict(self.task, type='idea')]:
+            with self.assertRaises(ValueError):
+                score(task, self.gold, {}, self.db)
+        for groups in [[['A:1'], ['A:1', 'A:2']], [['A:1', 'A:2'], ['A:2', 'A:1']],
+                       [['A:1', 'A:1']], [['B:1']], [[{}]], [None], 'A:1']:
+            gold = dict(sources={'x': ['A'], 'y': []}, sets=groups)
+            with self.subTest(groups=groups), self.assertRaises(ValueError):
+                score(self.task, gold, None, self.db)
+
+    def test_malformed_manifest_is_never_silently_skipped(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'tasks').mkdir()
+            (root / 'gold').mkdir()
+            for tasks, keys in [
+                ([], {}), ({}, {}), ([None], {}), ([{}], {}), ([self.task], []),
+                ([self.task], {}), ([self.task, self.task], {'C1': self.gold}),
+                ([dict(self.task, id=[])], {}), ([dict(self.task, id=' ')], {' ': {}}),
+                ([dict(self.task, type='idea')], {'C1': {}}),
+                ([self.task, dict(id='other', type='provenencee')], {'C1': self.gold, 'other': {}}),
+            ]:
+                (root / 'tasks/public.json').write_text(json.dumps(tasks), encoding='utf-8')
+                (root / 'gold/keys.json').write_text(json.dumps(keys), encoding='utf-8')
+                with self.subTest(tasks=tasks), self.assertRaises(ValueError):
+                    evaluate(self.db, {}, root)
+
+    def test_file_errors_and_strict_json(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'input.json'
+            stderr = io.StringIO()
+            with patch.object(sys, 'argv', ['provenance', str(path)]), redirect_stderr(stderr), \
+                    patch('scholarcheck.provenance.load', return_value=self.db), \
+                    self.assertRaises(SystemExit) as caught:
+                main()
+            self.assertEqual(caught.exception.code, 2)
+            self.assertNotIn(str(path), stderr.getvalue())
+            for raw in [b'{"x":{"p":[],"p":[]}}', b'NaN', b'Infinity', b'-Infinity',
+                        b'\xff', b'{', b'[' * 5000]:
+                path.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    _read(path)
+            path.write_text('{}', encoding='utf-8-sig')
+            self.assertEqual(_read(path), {})
 
     def test_micro_average_and_missing_in_mixed_batch(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             tasks = [self.task, dict(self.task, id='C2'), dict(id='D1', type='idea'),
-                     dict(id='B1', type='integration')]
+                     dict(id='B1', type='fields'), dict(id='B2', type='integration')]
             keys = dict(C1=self.gold, C2=dict(sources={'x': ['A'], 'y': []}, sets=[['A:1']]),
-                        D1={}, B1={'fields': {}})
+                        D1={}, B1={'fields': {}}, B2={})
             for file, data in [('tasks/public.json', tasks), ('gold/keys.json', keys)]:
                 (root / file).parent.mkdir()
                 (root / file).write_text(json.dumps(data), encoding='utf-8')
@@ -122,6 +200,11 @@ class ProvenanceTests(unittest.TestCase):
             self.assertEqual(result['results']['C2']['error'], 'missing')
             self.assertAlmostEqual(result['recall'], 2 / 3)
             self.assertEqual(result['negatives'], 1)
+            self.assertEqual(result['total_negatives'], 2)
+            self.assertEqual(result['negative_coverage'], 0.5)
+            self.assertEqual(result['negative_failure_rate'], 0.5)
+            self.assertEqual(result['valid_rate'], 0.5)
+            self.assertEqual(result['evidence_passed'], 1)
             with self.assertRaises(ValueError):
                 evaluate(self.db, {'unknown': {}}, root)
 
@@ -173,6 +256,8 @@ class MemberCBatchTests(unittest.TestCase):
         self.assertEqual(report['results']['C108']['error'], 'missing')
         self.assertEqual((report['passed'], report['invalid'], report['negatives']), (6, 1, 3))
         self.assertEqual(report['f1'], 1)
+        self.assertEqual(report['negative_coverage'], 3 / 5)
+        self.assertEqual(report['negative_failure_rate'], 2 / 5)
 
     def test_alternative_block_must_support_the_claim(self):
         key = self.keys['C110']
