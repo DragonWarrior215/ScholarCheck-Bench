@@ -1,0 +1,96 @@
+[
+  {
+    "id": "B101",
+    "type": "fields",
+    "prompt": "只依据给定的两篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nlora_throughput_gain：LoRA 相对 GPT-3 175B 全量微调，单块 V100 的训练吞吐增加量。单位候选：tokens/s、倍。\nlora_param_budget：LoRA 在 GPT-3 175B 上设定的可训练参数预算（按参数个数计）。单位候选：M、MB。\nqlora_dq_bits：QLoRA 的 Double Quantization 平均每个参数节省的位数。单位候选：bit、byte。\nqlora_gpt3_param_ratio：QLoRA 在 GPT-3 175B 上报告的 LoRA 可训练参数占原模型权重的百分比；若该文在该骨干上未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
+    "fields": [
+      "lora_throughput_gain",
+      "lora_param_budget",
+      "qlora_dq_bits",
+      "qlora_gpt3_param_ratio"
+    ],
+    "limit": 4
+  },
+  {
+    "id": "B102",
+    "type": "fields",
+    "prompt": "只依据给定的三篇固定版本论文（检索增强族）逐字段作答。每个字段给出 sources（版本化论文 ID，可能多篇）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\ndpr_nq_em_k10：DPR 在 Natural Questions 上 k=10 时的精确匹配（EM）分数。单位候选：%、倍。\nrealm_docs：REALM 每道题检索的 document 数。单位候选：篇、倍。\ndpr_realm_docs_ratio：DPR 每题可交给读者模型的最多 passage 数，除以 REALM 每题检索的 document 数，得到的倍数（需同时给出两篇作为 source）。单位候选：倍、篇。\nrag_nq_oob_accuracy：RAG 在 Natural Questions 上、正确答案不在任何检索文档中时仍能答对的准确率。单位候选：%、倍。\nrealm_triviaqa_gain：REALM 在 TriviaQA 上相对 ORQA 的精确匹配提升（百分点）；若该文未报告该基准结果，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
+    "fields": [
+      "dpr_nq_em_k10",
+      "realm_docs",
+      "dpr_realm_docs_ratio",
+      "rag_nq_oob_accuracy",
+      "realm_triviaqa_gain"
+    ],
+    "limit": 4
+  },
+  {
+    "id": "B103",
+    "type": "fields",
+    "prompt": "只依据给定的四篇固定版本论文（推理策略族）逐字段作答。每个字段给出 sources（版本化论文 ID，可能多篇）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nsc_gsm8k_gain：Self-Consistency 摘要报告的 GSM8K 绝对提升百分点。单位候选：百分点、倍。\nzscot_gsm8k_gain：Zero-shot-CoT 在 GSM8K 上的绝对提升百分点（需由摘要的两个准确率相减得出）。单位候选：百分点、倍。\ntot_game24_gain：Tree of Thoughts 在 Game of 24 上相对 GPT-4 chain-of-thought 的成功率提升百分点。单位候选：百分点、倍。\nzscot_vs_sc_gsm8k_gap：Zero-shot-CoT 的 GSM8K 绝对提升比 Self-Consistency 多多少个百分点（需同时给出两篇作为 source）。单位候选：百分点、倍。\nreact_gsm8k_gain：ReAct 摘要报告的 GSM8K 绝对提升百分点；若该文未报告该基准，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：百分点、倍。",
+    "fields": [
+      "sc_gsm8k_gain",
+      "zscot_gsm8k_gain",
+      "tot_game24_gain",
+      "zscot_vs_sc_gsm8k_gap",
+      "react_gsm8k_gain"
+    ],
+    "limit": 4
+  },
+  {
+    "id": "B104",
+    "type": "fields",
+    "prompt": "只依据给定的三篇固定版本论文（agent 族）逐字段作答。每个字段给出 sources（版本化论文 ID，可能多篇）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nreact_alfworld_gain：ReAct 摘要报告的 ALFWorld 绝对成功率提升百分点。单位候选：百分点、倍。\nreact_webshop_gain：ReAct 摘要报告的 WebShop 绝对成功率提升百分点。单位候选：百分点、倍。\nreflexion_humaneval_pass1：Reflexion 在 HumanEval（Python）上的 pass@1 准确率。单位候选：%、倍。\nreact_reflexion_gain_sum：ReAct 的 ALFWorld 绝对成功率提升与 Reflexion 的 HumanEval pass@1 相对 GPT-4 的提升之和（百分点，需同时给出两篇作为 source）。单位候选：百分点、倍。\ntoolformer_humaneval_pass1：Toolformer 摘要报告的 HumanEval（Python）pass@1 准确率；若该文未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
+    "fields": [
+      "react_alfworld_gain",
+      "react_webshop_gain",
+      "reflexion_humaneval_pass1",
+      "react_reflexion_gain_sum",
+      "toolformer_humaneval_pass1"
+    ],
+    "limit": 3
+  },
+  {
+    "id": "B105",
+    "type": "fields",
+    "prompt": "只依据给定的三篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nprefix_table_bleu_gain：Prefix-Tuning 在 table-to-text 上相对 ADAPTER（0.1%）的平均 BLEU 提升。单位候选：BLEU、%。\nprefix_xsum_full_rouge：XSUM 上全量微调的 ROUGE-L 分数。单位候选：ROUGE-L、%。\nprefix_xsum_01_gap：XSUM 上 Prefix-Tuning 在 0.1% 参数下相对全量微调的 ROUGE-L 差距（需由两个分数相减得出）。单位候选：ROUGE-L、%。\nadalora_rte_gain：AdaLoRA 在 RTE、0.3M 参数预算下相对最佳基线的准确率提升百分点。单位候选：百分点、倍。\nprompt_tuning_xsum_rouge：Prompt Tuning 论文在 XSUM 上报告的 ROUGE-L 数值；若该文未报告该基准，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：ROUGE-L、%。",
+    "fields": [
+      "prefix_table_bleu_gain",
+      "prefix_xsum_full_rouge",
+      "prefix_xsum_01_gap",
+      "adalora_rte_gain",
+      "prompt_tuning_xsum_rouge"
+    ],
+    "limit": 4
+  },
+  {
+    "id": "C101",
+    "type": "provenance",
+    "prompt": "逐段追溯下列中文材料，只比较候选论文的英文摘要。若一段拼接了多篇摘要，列出各自能解释其中一项独特方法或结论的全部来源；仅主题相近、缺乏具体对应的段落填空数组。给出包含对应内容的摘要证据块。只判断文本重合，不推断学术不端。",
+    "paragraphs": {
+      "p1": "BERT 用无标注文本在每一层同时看左右上下文，预训练后只需再加一个输出层即可在问答、推理等任务上微调出当时最好的结果，并称在十一项 NLP 任务上刷新纪录。另一篇工作重新做了 BERT 预训练的复现研究，认为原版 BERT 明显训练不足，并称自己最好的模型在 GLUE、RACE 与 SQuAD 上达到当时最好。",
+      "p2": "我们还统计了多语言语料中低资源语言的词表覆盖比例，并给出若干种语言的平均句长分布，但这些与实际模型做法无关。"
+    },
+    "limit": 3
+  },
+  {
+    "id": "C102",
+    "type": "provenance",
+    "prompt": "逐段追溯下列中文材料，只比较候选论文的英文摘要。若一段拼接了多篇摘要，列出各自能解释其中一项独特方法或结论的全部来源；仅主题相近、缺乏具体对应的段落填空数组。给出包含对应内容的摘要证据块。只判断文本重合，不推断学术不端。",
+    "paragraphs": {
+      "p1": "把图像切成小块后直接送进纯 Transformer，在大规模预训练后再迁到 ImageNet 等数据上，能与当时最好的卷积网络相媲美，而且训练所需算力明显更少。另一篇工作坚持只用 ImageNet 训练，在单台电脑上不到三天得到无额外数据的 86M 参数视觉 Transformer，在 ImageNet 上单裁剪 top-1 达 83.1%。",
+      "p2": "我们还测量了图文检索任务中温度系数的敏感性，但没有报告任何具体数据集上的检索指标。"
+    },
+    "limit": 3
+  },
+  {
+    "id": "C103",
+    "type": "provenance",
+    "prompt": "逐段追溯下列中文材料，只比较候选论文的英文摘要。若一段拼接了多篇摘要，列出各自能解释其中一项独特方法或结论的全部来源；仅主题相近、缺乏具体对应的段落填空数组。给出包含对应内容的摘要证据块。只判断文本重合，不推断学术不端。",
+    "paragraphs": {
+      "p1": "一种做法弃用循环与卷积，只用注意力机制搭建序列到序列网络，在 WMT 2014 英德翻译上得到 28.4 BLEU，比当时最好结果（含集成）高出 2 BLEU 以上。另一篇工作把一切文本问题统一成文本到文本格式，系统比较预训练目标、架构与数据，并结合新语料在摘要、问答、分类等基准上取得当时最好结果。",
+      "p2": "文中还给出一组摘要长度分布的人工统计，但没有对应到具体模型或训练做法。"
+    },
+    "limit": 3
+  }
+]

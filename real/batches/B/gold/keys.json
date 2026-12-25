@@ -1,0 +1,227 @@
+{
+  "B101": {
+    "fields": {
+      "lora_throughput_gain": {
+        "sources": ["2106.09685v2"],
+        "value": 10.6,
+        "unit": "tokens/s",
+        "tolerance": 0.1,
+        "sets": [["2106.09685v2:p005b010"]]
+      },
+      "lora_param_budget": {
+        "sources": ["2106.09685v2"],
+        "value": 18,
+        "unit": "M",
+        "tolerance": 0,
+        "sets": [["2106.09685v2:p010b003"]]
+      },
+      "qlora_dq_bits": {
+        "sources": ["2305.14314v1"],
+        "value": 0.373,
+        "unit": "bit",
+        "tolerance": 0.01,
+        "sets": [["2305.14314v1:p005b002"], ["2305.14314v1:p002b002"]]
+      },
+      "qlora_gpt3_param_ratio": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1 需从 2106.09685v2:p005b010 抽出全量微调 32.5 tokens/s 与 LoRA 43.1 tokens/s 两个数字再相减得 10.6，原文未直接给出差值。f2 的预算是 18M（p010b003），同句另有 35MB 存储量作为单位陷阱。f3 的 Double Quantization 每参数省 0.373 bit（p005b002），摘要 p002b002 写约 0.37 bit，二者在容差内作为可接受替代证据。f4 为不可比负字段：QLoRA 的显存/参数结论都在 LLaMA 7B–65B 上，未在 GPT-3 175B 上报告可训练参数占比；LoRA 的 0.01%（p003b011）与 QLoRA 的 0.2%（p004b001，7B LLaMA）均为诱饵。"
+  },
+  "B102": {
+    "fields": {
+      "dpr_nq_em_k10": {
+        "sources": ["2004.04906v3"],
+        "value": 40.8,
+        "unit": "%",
+        "tolerance": 0,
+        "sets": [["2004.04906v3:p008b027"]]
+      },
+      "realm_docs": {
+        "sources": ["2002.08909v1"],
+        "value": 5,
+        "unit": "篇",
+        "tolerance": 0,
+        "sets": [["2002.08909v1:p007b053"], ["2002.08909v1:p006b005"]]
+      },
+      "dpr_realm_docs_ratio": {
+        "sources": ["2004.04906v3", "2002.08909v1"],
+        "value": 20,
+        "unit": "倍",
+        "tolerance": 0,
+        "sets": [
+          ["2004.04906v3:p008b027", "2002.08909v1:p007b053"],
+          ["2004.04906v3:p008b027", "2002.08909v1:p006b005"],
+          ["2004.04906v3:p007b010", "2002.08909v1:p007b053"],
+          ["2004.04906v3:p007b010", "2002.08909v1:p006b005"]
+        ]
+      },
+      "rag_nq_oob_accuracy": {
+        "sources": ["2005.11401v4"],
+        "value": 11.8,
+        "unit": "%",
+        "tolerance": 0,
+        "sets": [["2005.11401v4:p006b033"]]
+      },
+      "realm_triviaqa_gain": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1 需在 DPR 同一句里分辨 k=10 与 k=50：k=10 的 40.8 是带微小损失的较低值，k=50 的 41.5 为最优值（2004.04906v3:p008b027）。f2 REALM 只检索 5 documents（2002.08909v1:p007b053），p006b005 的 top-5 candidates 为可接受替代证据；20 是其他系统检索量的诱饵（p006b004）。f3 为跨论文联合字段：DPR 最多处理 100 passages（p008b027 或 p007b010）除以 REALM 的 5 documents（p007b053 或 p006b005）得 20 倍，须同时引两篇作为 source；两篇各自任选一条合法证据共四种组合均接受。f4 RAG 正确答案不在检索文档中时准确率 11.8%（2005.11401v4:p006b033），0% 为抽取式基线诱饵。f5 为不可比负字段：REALM 只在 NQ、WebQuestions、CuratedTREC 三个基准上评测，未报告 TriviaQA；DPR 表里的 ORQA TriviaQA 数字为诱饵。"
+  },
+  "B103": {
+    "fields": {
+      "sc_gsm8k_gain": {
+        "sources": ["2203.11171v4"],
+        "value": 17.9,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2203.11171v4:p001b006"], ["2203.11171v4:p002b013"]]
+      },
+      "zscot_gsm8k_gain": {
+        "sources": ["2205.11916v4"],
+        "value": 30.3,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2205.11916v4:p001b008"], ["2205.11916v4:p002b017"], ["2205.11916v4:p006b059"]]
+      },
+      "tot_game24_gain": {
+        "sources": ["2305.10601v2"],
+        "value": 70,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2305.10601v2:p001b010"], ["2305.10601v2:p006b026"]]
+      },
+      "zscot_vs_sc_gsm8k_gap": {
+        "sources": ["2205.11916v4", "2203.11171v4"],
+        "value": 12.4,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [
+          ["2205.11916v4:p001b008", "2203.11171v4:p001b006"],
+          ["2205.11916v4:p002b017", "2203.11171v4:p001b006"],
+          ["2205.11916v4:p006b059", "2203.11171v4:p001b006"],
+          ["2205.11916v4:p001b008", "2203.11171v4:p002b013"],
+          ["2205.11916v4:p002b017", "2203.11171v4:p002b013"],
+          ["2205.11916v4:p006b059", "2203.11171v4:p002b013"]
+        ]
+      },
+      "react_gsm8k_gain": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1 Self-Consistency 摘要给出 GSM8K +17.9%（2203.11171v4:p001b006），Figure 1 说明 p002b013 也写 +17.9% absolute，两者为可接受替代证据，摘要还列了 SVAMP 11.0、AQuA 12.2 等为诱饵。f2 需由摘要 40.7% 与 10.4% 相减得 30.3 百分点（2205.11916v4:p001b008），p002b017、p006b059 也给出这两个数作为替代证据。f3 ToT 摘要 74% 与 4% 相减得 70 百分点（2305.10601v2:p001b010），p006b026 也记 b=5 的 74% 与 CoT 4.0%。f4 为跨论文联合：30.3-17.9=12.4，需同时引 Zero-shot-CoT 与 Self-Consistency 两篇。f5 为不可比负字段：ReAct 只评 HotpotQA、Fever、ALFWorld、WebShop，未评 GSM8K。"
+  },
+  "B104": {
+    "fields": {
+      "react_alfworld_gain": {
+        "sources": ["2210.03629v3"],
+        "value": 34,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2210.03629v3:p001b005"], ["2210.03629v3:p003b002"]]
+      },
+      "react_webshop_gain": {
+        "sources": ["2210.03629v3"],
+        "value": 10,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2210.03629v3:p001b005"], ["2210.03629v3:p003b002"]]
+      },
+      "reflexion_humaneval_pass1": {
+        "sources": ["2303.11366v4"],
+        "value": 91,
+        "unit": "%",
+        "tolerance": 0.5,
+        "sets": [["2303.11366v4:p001b009"], ["2303.11366v4:p007b035"], ["2303.11366v4:p008b010"]]
+      },
+      "react_reflexion_gain_sum": {
+        "sources": ["2210.03629v3", "2303.11366v4"],
+        "value": 45,
+        "unit": "百分点",
+        "tolerance": 0.2,
+        "sets": [
+          ["2210.03629v3:p001b005", "2303.11366v4:p001b009"],
+          ["2210.03629v3:p001b005", "2303.11366v4:p007b035"],
+          ["2210.03629v3:p003b002", "2303.11366v4:p001b009"],
+          ["2210.03629v3:p003b002", "2303.11366v4:p007b035"]
+        ]
+      },
+      "toolformer_humaneval_pass1": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1/f2 ReAct 摘要 2210.03629v3:p001b005 给出 ALFWorld 34%、WebShop 10% 的绝对成功率提升，p003b002 同句重述为 34% 与 10%，均可接受。f3 Reflexion 摘要 2303.11366v4:p001b009 记 HumanEval 91% pass@1（GPT-4 为 80%），p007b035 为 91.0（GPT-4 80.1）、p008b010 记 91% overall，均接受（容差 0.5）。f4 为跨论文联合：34 + (91-80) = 45 百分点，需同时引 ReAct 与 Reflexion；用 80.1 得 44.9 在容差内。f5 不可比负字段：Toolformer 未报告 HumanEval/pass@1。"
+  },
+  "B105": {
+    "fields": {
+      "prefix_table_bleu_gain": {
+        "sources": ["2101.00190v1"],
+        "value": 4.1,
+        "unit": "BLEU",
+        "tolerance": 0,
+        "sets": [["2101.00190v1:p006b006"]]
+      },
+      "prefix_xsum_full_rouge": {
+        "sources": ["2101.00190v1"],
+        "value": 37.25,
+        "unit": "ROUGE-L",
+        "tolerance": 0,
+        "sets": [["2101.00190v1:p006b009"], ["2101.00190v1:p006b008"]]
+      },
+      "prefix_xsum_01_gap": {
+        "sources": ["2101.00190v1"],
+        "value": 2.2,
+        "unit": "ROUGE-L",
+        "tolerance": 0,
+        "sets": [["2101.00190v1:p006b009"]]
+      },
+      "adalora_rte_gain": {
+        "sources": ["2303.10512v2"],
+        "value": 1.8,
+        "unit": "百分点",
+        "tolerance": 0,
+        "sets": [["2303.10512v2:p007b047"]]
+      },
+      "prompt_tuning_xsum_rouge": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "tolerance": 0,
+        "sets": [[]]
+      }
+    },
+    "rationale": "f1 Prefix-Tuning 在 table-to-text 上相对 ADAPTER (0.1%) 平均提升 4.1 BLEU（2101.00190v1:p006b006）。f2 XSUM 全量微调 ROUGE-L 37.25（p006b009，p006b008 也写 36.05 vs. 37.25，均可接受）。f3 由 37.25-35.05=2.2 得出（p006b009 同时含 36.05 与 35.05）。f4 AdaLoRA 在 RTE、0.3M 预算下 87.36% 准确率，比最佳基线高 1.8%（2303.10512v2:p007b047）。f5 不可比负字段：Prompt Tuning 论文未评测 XSUM。"
+  },
+  "C101": {
+    "sources": {"p1": ["1810.04805v2", "1907.11692v1"], "p2": []},
+    "sets": [["1810.04805v2:p001b004", "1907.11692v1:p001b005"]],
+    "rationale": "p1 前半改写 BERT 摘要的左右上下文联合条件、加一个输出层微调及十一项任务；后半改写 RoBERTa 摘要的重做 BERT 预训练、原版训练不足与 GLUE/RACE/SQuAD 最佳。p2 为独立构造的多语言统计，找不到对应来源。"
+  },
+  "C102": {
+    "sources": {"p1": ["2010.11929v2", "2012.12877v2"], "p2": []},
+    "sets": [["2010.11929v2:p001b005", "2012.12877v2:p001b010"]],
+    "rationale": "p1 前半改写 ViT 摘要的图像块纯 Transformer、大规模预训练后迁移与更少算力；后半改写 DeiT 摘要的只用 ImageNet、单机不到三天、86M 参数与 83.1% 单裁剪 top-1。p2 为自定义温度系数段落，无对应来源。"
+  },
+  "C103": {
+    "sources": {"p1": ["1706.03762v7", "1910.10683v4"], "p2": []},
+    "sets": [["1706.03762v7:p001b011", "1910.10683v4:p001b023"]],
+    "rationale": "p1 前半改写 Transformer 摘要的仅用注意力、WMT 2014 英德 28.4 BLEU 与高出 2 BLEU；后半改写 T5 摘要的文本到文本统一格式与多任务系统比较。p2 无对应来源。"
+  }
+}
