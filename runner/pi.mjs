@@ -37,6 +37,8 @@ async function fixture(url, init) {
   const body = JSON.parse(init.body);
   if (body.model!==c.model || body.max_tokens!==c.max_tokens ||
       body.thinking?.type!=='disabled' || 'reasoning_effort' in body) throw Error('payload mismatch');
+  if (turns===c.max_turns && (body.tools || body.response_format?.type!=='json_object' ||
+      body.messages.at(-1).role!=='user')) throw Error('finalization policy mismatch');
   const first = !body.messages.some(m=>m.role==='tool');
   const delta = first ? {tool_calls:[{index:0,type:'function',id:'mock1',
     function:{name:'search',arguments:'{"query":"attention"}'}}]} :
@@ -69,7 +71,16 @@ const agent = new Agent({
         body.thinking={type:'disabled'};
         body.temperature=c.temperature;
         delete body.reasoning_effort;
-        if(turns===c.max_turns || count>=c.max_tools) {delete body.tools;delete body.tool_choice;}
+        const final = turns===c.max_turns || count>=c.max_tools;
+        if (final) {
+          delete body.tools;
+          delete body.tool_choice;
+          body.response_format={type:'json_object'};
+          body.messages=[...body.messages,{role:'user',content:
+            '现在是最终作答轮。检索已结束，禁止继续调用工具或输出工具标记。依据已有材料，按原题协议直接提交以 '+id+' 为唯一顶层键的 JSON 对象。遵守证据数量上限，检查必填字段和段落编号。'}];
+        }
+        send({event:'budget',turn:turns,final,tools_available:!!body.tools,
+              tools_used:count,format:body.response_format?.type,reminder:final?body.messages.at(-1).content:undefined});
         send({event:'request',turn:turns,model:body.model,thinking:body.thinking.type,
               effort:body.reasoning_effort,temperature:body.temperature,max_tokens:body.max_tokens});
       }});

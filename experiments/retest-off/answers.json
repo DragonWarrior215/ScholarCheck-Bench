@@ -1,0 +1,86 @@
+{
+  "A101": {
+    "ranked": [
+      "2002.08909v1"
+    ],
+    "evidence": [
+      "2002.08909v1:p004b011"
+    ]
+  },
+  "B101": {
+    "fields": {
+      "lora_throughput_gain": {
+        "sources": [
+          "2106.09685v2"
+        ],
+        "value": 10.6,
+        "unit": "tokens/s",
+        "evidence": [
+          "2106.09685v2:p005b010"
+        ]
+      },
+      "lora_param_budget": {
+        "sources": [
+          "2106.09685v2"
+        ],
+        "value": 18,
+        "unit": "M",
+        "evidence": [
+          "2106.09685v2:p010b003"
+        ]
+      },
+      "qlora_dq_bits": {
+        "sources": [
+          "2305.14314v1"
+        ],
+        "value": 0.373,
+        "unit": "bit",
+        "evidence": [
+          "2305.14314v1:p005b002"
+        ]
+      },
+      "qlora_gpt3_param_ratio": {
+        "sources": [],
+        "value": null,
+        "unit": null,
+        "evidence": []
+      }
+    },
+    "evidence": [
+      "2106.09685v2:p005b010",
+      "2106.09685v2:p010b003",
+      "2305.14314v1:p005b002"
+    ]
+  },
+  "C104": {
+    "sources": {
+      "p1": [],
+      "p2": [
+        "2305.14314v1",
+        "2104.08691v2"
+      ]
+    },
+    "evidence": [
+      "2305.14314v1:p001b007",
+      "2104.08691v2:p001b003"
+    ]
+  },
+  "D104": {
+    "paper": "2004.04906v3",
+    "axes": {
+      "problem": "match",
+      "mechanism": "differ",
+      "insight": "differ",
+      "domain": "match"
+    },
+    "evidence": [
+      "2004.04906v3:p001b003"
+    ]
+  },
+  "E101": {
+    "label": "support",
+    "evidence": [
+      "1810.04805v2:p004b004"
+    ]
+  }
+}

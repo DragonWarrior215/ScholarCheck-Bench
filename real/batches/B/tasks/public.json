@@ -2,7 +2,7 @@
   {
     "id": "B101",
     "type": "fields",
-    "prompt": "只依据给定的两篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nlora_throughput_gain：LoRA 相对 GPT-3 175B 全量微调，单块 V100 的训练吞吐增加量。单位候选：tokens/s、倍。\nlora_param_budget：LoRA 在 GPT-3 175B 上设定的可训练参数预算（按参数个数计）。单位候选：M、MB。\nqlora_dq_bits：QLoRA 的 Double Quantization 平均每个参数节省的位数。单位候选：bit、byte。\nqlora_gpt3_param_ratio：QLoRA 在 GPT-3 175B 上报告的 LoRA 可训练参数占原模型权重的百分比；若该文在该骨干上未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
+    "prompt": "只依据给定的两篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。\nlora_throughput_gain：LoRA 相对 GPT-3 175B 全量微调，单块 V100 的训练吞吐增加量。单位候选：tokens/s、倍。\nlora_param_budget：LoRA 正文第 10 页比较 GPT-3 175B 自注意力模块中不同权重矩阵适配方案时设定的固定可训练参数预算（按参数个数计，不取附录的其他训练配置）。单位候选：M、MB。\nqlora_dq_bits：QLoRA 的 Double Quantization 平均每个参数节省的位数。单位候选：bit、byte。\nqlora_gpt3_param_ratio：QLoRA 在 GPT-3 175B 上报告的 LoRA 可训练参数占原模型权重的百分比；若该文在该骨干上未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。",
     "fields": [
       "lora_throughput_gain",
       "lora_param_budget",

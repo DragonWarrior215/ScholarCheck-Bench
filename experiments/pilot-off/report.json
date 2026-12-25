@@ -1,0 +1,481 @@
+{
+  "total": 50,
+  "by_type": {
+    "fields": {
+      "total": 5,
+      "passed": 0,
+      "invalid": 4,
+      "correct": 3,
+      "retrieved": 4,
+      "relevant": 24,
+      "precision": 0.75,
+      "recall": 0.125,
+      "f1": 0.21428571428571427,
+      "false_alarms": 0,
+      "negatives": 1,
+      "false_positive_rate": 0.0,
+      "missing": 4
+    },
+    "provenance": {
+      "total": 10,
+      "passed": 0,
+      "invalid": 10,
+      "valid_rate": 0.0,
+      "evidence_passed": 0,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 20,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 8,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0,
+      "missing": 10
+    },
+    "citation": {
+      "total": 10,
+      "passed": 1,
+      "missing": 9
+    },
+    "idea": {
+      "total": 15,
+      "passed": 1,
+      "missing": 14
+    },
+    "retrieval": {
+      "total": 10,
+      "passed": 0,
+      "missing": 9
+    }
+  },
+  "passed": 2,
+  "recall_at_k": 0.0,
+  "mrr": 0.0,
+  "idea_axis_accuracy": 0.06666666666666667,
+  "citation_macro_f1": 0.13333333333333333,
+  "results": {
+    "B101": {
+      "passed": false,
+      "evidence_ok": true,
+      "fields": {
+        "lora_throughput_gain": {
+          "sources_ok": true,
+          "unit_ok": true,
+          "value_ok": true,
+          "evidence_ok": true
+        },
+        "lora_param_budget": {
+          "sources_ok": true,
+          "unit_ok": true,
+          "value_ok": false,
+          "evidence_ok": false
+        },
+        "qlora_dq_bits": {
+          "sources_ok": true,
+          "unit_ok": true,
+          "value_ok": true,
+          "evidence_ok": true
+        },
+        "qlora_gpt3_param_ratio": {
+          "sources_ok": true,
+          "unit_ok": true,
+          "value_ok": true,
+          "evidence_ok": true
+        }
+      },
+      "correct": 3,
+      "retrieved": 4,
+      "relevant": 4,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "false_alarms": 0,
+      "negatives": 1,
+      "false_positive_rate": 0.0
+    },
+    "B102": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "fields": {},
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 5,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "false_positive_rate": null
+    },
+    "B103": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "fields": {},
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 5,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "false_positive_rate": null
+    },
+    "B104": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "fields": {},
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 5,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "false_positive_rate": null
+    },
+    "B105": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "fields": {},
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 5,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "false_positive_rate": null
+    },
+    "C101": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 1,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0
+    },
+    "C102": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 1,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0
+    },
+    "C103": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 1,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0
+    },
+    "C104": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 1,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0
+    },
+    "C105": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 0,
+      "false_positive_rate": null,
+      "negative_coverage": null,
+      "negative_failure_rate": null
+    },
+    "C106": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 1,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0
+    },
+    "C107": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 1,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0
+    },
+    "C108": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 0,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 2,
+      "false_positive_rate": null,
+      "negative_coverage": 0.0,
+      "negative_failure_rate": 1.0
+    },
+    "C109": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 3,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 0,
+      "false_positive_rate": null,
+      "negative_coverage": null,
+      "negative_failure_rate": null
+    },
+    "C110": {
+      "passed": false,
+      "error": "missing",
+      "evidence_ok": false,
+      "correct": 0,
+      "retrieved": 0,
+      "relevant": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0,
+      "false_alarms": 0,
+      "negatives": 0,
+      "total_negatives": 0,
+      "false_positive_rate": null,
+      "negative_coverage": null,
+      "negative_failure_rate": null
+    },
+    "A101": {
+      "passed": false,
+      "error": "invalid, duplicate or excessive evidence"
+    },
+    "A102": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A103": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A104": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A105": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A106": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A107": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A108": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A109": {
+      "passed": false,
+      "error": "missing"
+    },
+    "A110": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D101": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D102": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D103": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D104": {
+      "evidence_ok": true,
+      "paper_ok": true,
+      "axes": {
+        "domain": true,
+        "insight": true,
+        "mechanism": true,
+        "problem": true
+      },
+      "axis_accuracy": 1.0,
+      "passed": true
+    },
+    "D105": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D106": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D107": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D108": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D109": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D110": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D111": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D112": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D113": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D114": {
+      "passed": false,
+      "error": "missing"
+    },
+    "D115": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E101": {
+      "evidence_ok": true,
+      "label": "support",
+      "label_ok": true,
+      "passed": true
+    },
+    "E102": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E103": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E104": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E105": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E106": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E107": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E108": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E109": {
+      "passed": false,
+      "error": "missing"
+    },
+    "E110": {
+      "passed": false,
+      "error": "missing"
+    }
+  }
+}

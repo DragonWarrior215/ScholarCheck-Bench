@@ -4,6 +4,18 @@
 
 [50 道题](real/tasks/public.json) · [论文目录](real/catalog.md) · [作答协议](real/FORMAT.md) · [Pi 运行手册](runner/README.md) · [团队分工](team/README.md) · [集中审核记录](team/PR-review.md)
 
+## 正式基线结果
+
+Pi Agent Core 1.11.0，DeepSeek 官方接口返回 `deepseek-flash`，全程关闭思考。单轮独立运行 50 题，严格通过 **35/50（70%）**。165 次请求均成功，执行 213 次文献工具，另有 2 次超预算调用被拦截。开发试跑和复测不计入正式结果。
+
+| 文献检索 | 多文献整合 | 文本溯源 | 科研想法比较 | 引用核查 |
+|---:|---:|---:|---:|---:|
+| 7/10 | 3/5 | 9/10 | 6/15 | 10/10 |
+
+[三轮实验与 60 份轨迹](experiments/README.md) · [结果分析](experiments/baseline-off-01/analysis.md) · [正式答卷](experiments/baseline-off-01/answers.json) · [逐题统计](experiments/baseline-off-01/tasks.csv)
+
+重建语料后用 `python3 -m scholarcheck.real evaluate experiments/baseline-off-01/answers.json` 可离线复算 35 道通过。下方的参考答案回放仅检查评分器。
+
 ## 安装与验证
 
 在项目根目录执行。使用 macOS、Linux 或 WSL，安装 Python 3.10+、Node.js 22.19+、npm、Poppler、curl 和 shasum。已重建语料时可以跳过下载和解析。版本不匹配时查阅[重建步骤](real/README.md)，不要删除快照校验。

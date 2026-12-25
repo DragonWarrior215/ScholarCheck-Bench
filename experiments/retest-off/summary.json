@@ -1,0 +1,83 @@
+{
+  "mode": "live",
+  "states": {
+    "answered": 5,
+    "pending": 45
+  },
+  "passed": 5,
+  "total": 50,
+  "by_type": {
+    "fields": {
+      "total": 5,
+      "passed": 1,
+      "invalid": 4,
+      "correct": 4,
+      "retrieved": 4,
+      "relevant": 24,
+      "precision": 1.0,
+      "recall": 0.16666666666666666,
+      "f1": 0.2857142857142857,
+      "false_alarms": 0,
+      "negatives": 1,
+      "false_positive_rate": 0.0,
+      "missing": 4
+    },
+    "provenance": {
+      "total": 10,
+      "passed": 1,
+      "invalid": 9,
+      "valid_rate": 0.1,
+      "evidence_passed": 1,
+      "correct": 2,
+      "retrieved": 2,
+      "relevant": 20,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1": 0.18181818181818182,
+      "false_alarms": 0,
+      "negatives": 1,
+      "total_negatives": 8,
+      "false_positive_rate": 0.0,
+      "negative_coverage": 0.125,
+      "negative_failure_rate": 0.875,
+      "missing": 9
+    },
+    "citation": {
+      "total": 10,
+      "passed": 1,
+      "missing": 9
+    },
+    "idea": {
+      "total": 15,
+      "passed": 1,
+      "missing": 14
+    },
+    "retrieval": {
+      "total": 10,
+      "passed": 1,
+      "missing": 9
+    }
+  },
+  "pass_rate": 0.1,
+  "model_metrics": true,
+  "metrics": {
+    "mrr": 0.1,
+    "recall_at_k": 0.1,
+    "idea_axis_accuracy": 0.06666666666666667,
+    "citation_macro_f1": 0.13333333333333333
+  },
+  "returned_models": [
+    "deepseek-flash"
+  ],
+  "mean_seconds_per_attempt": 4.9658,
+  "attempts": 5,
+  "request": 23,
+  "tool": 30,
+  "tool_error": 0,
+  "seconds": 24.829,
+  "input": 49720,
+  "output": 2322,
+  "cacheRead": 104448,
+  "cacheWrite": 0,
+  "totalTokens": 156490
+}

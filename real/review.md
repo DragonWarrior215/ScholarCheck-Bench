@@ -4,7 +4,7 @@
 
 ## A101 · retrieval
 
-寻找预训练时使用最大内积检索、容忍索引暂时过期的工作。定位讲解每隔数百训练步重算文档向量并重建索引的正文段。
+寻找预训练时使用最大内积检索、容忍索引暂时过期的工作。定位讲解每隔数百训练步重算文档向量并重建索引的正文段。若有多段符合，只选其中一段，evidence 数组必须恰好包含一个块编号。
 
 文档编码器更新会使缓存过期，作者采用异步全库刷新。第 8 页也明确描述并行重新嵌入和重建索引，约每 500 步刷新一次。
 
@@ -86,7 +86,7 @@ Reflexion 的 HotPotQA 消融以提供真实上下文的 CoT (GT) 为基础。�
 
 只依据给定的两篇固定版本论文逐字段作答。每个字段给出 sources（版本化论文 ID）、value（数值）、unit（从该字段候选里选一个）和 evidence（证据块）。全题证据合并去重后不超过 limit。
 lora_throughput_gain：LoRA 相对 GPT-3 175B 全量微调，单块 V100 的训练吞吐增加量。单位候选：tokens/s、倍。
-lora_param_budget：LoRA 在 GPT-3 175B 上设定的可训练参数预算（按参数个数计）。单位候选：M、MB。
+lora_param_budget：LoRA 正文第 10 页比较 GPT-3 175B 自注意力模块中不同权重矩阵适配方案时设定的固定可训练参数预算（按参数个数计，不取附录的其他训练配置）。单位候选：M、MB。
 qlora_dq_bits：QLoRA 的 Double Quantization 平均每个参数节省的位数。单位候选：bit、byte。
 qlora_gpt3_param_ratio：QLoRA 在 GPT-3 175B 上报告的 LoRA 可训练参数占原模型权重的百分比；若该文在该骨干上未报告，填不可比空值（sources 空数组，value 与 unit 为 null，evidence 空数组）。单位候选：%、倍。
 

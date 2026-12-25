@@ -1,0 +1,51 @@
+﻿id,type,http,status,attempts,model,request,tool,tool_error,seconds,input,output,cacheRead,cacheWrite,totalTokens,passed,error,evidence_ok
+A101,retrieval,200,answered,1,deepseek-flash,2,2,0,3.025,3012,118,3584,0,6714,True,,True
+A102,retrieval,200,answered,1,deepseek-flash,2,2,0,2.181,1603,116,3584,0,5303,True,,True
+A103,retrieval,200,answered,1,deepseek-flash,2,2,0,2.268,1681,140,3584,0,5405,True,,True
+A104,retrieval,200,answered,1,deepseek-flash,8,9,0,6.834,11553,601,32512,0,44666,False,"invalid, duplicate or excessive evidence",False
+A105,retrieval,200,answered,1,deepseek-flash,2,2,0,2.275,2071,143,3584,0,5798,False,"invalid, duplicate or excessive evidence",False
+A106,retrieval,200,answered,1,deepseek-flash,2,2,0,2.591,2048,116,3584,0,5748,True,,True
+A107,retrieval,200,answered,1,deepseek-flash,2,2,0,2.518,3014,170,3584,0,6768,True,,True
+A108,retrieval,200,answered,1,deepseek-flash,4,4,0,4.187,2842,325,11776,0,14943,False,"invalid, duplicate or excessive evidence",False
+A109,retrieval,200,answered,1,deepseek-flash,3,4,0,3.465,3186,334,7808,0,11328,True,,True
+A110,retrieval,200,answered,1,deepseek-flash,3,3,0,3.429,2951,187,7424,0,10562,True,,True
+B101,fields,200,answered,1,deepseek-flash,7,10,0,6.841,8515,903,49280,0,58698,True,,True
+B102,fields,200,answered,1,deepseek-flash,8,14,0,7.936,16996,1227,47744,0,65967,True,,True
+B103,fields,200,answered,1,deepseek-flash,7,15,1,7.91,14937,1485,34048,0,50470,False,"invalid, duplicate or excessive evidence",False
+B104,fields,200,answered,1,deepseek-flash,8,15,1,8.37,14347,1331,41344,0,57022,True,,True
+B105,fields,200,answered,1,deepseek-flash,5,9,0,5.843,5151,872,22400,0,28423,False,,True
+C101,provenance,200,answered,1,deepseek-flash,2,2,0,2.344,2631,202,3840,0,6673,True,,True
+C102,provenance,200,answered,1,deepseek-flash,3,5,0,3.615,6063,364,9728,0,16155,True,,True
+C103,provenance,200,answered,1,deepseek-flash,4,5,0,6.436,7461,385,15232,0,23078,True,,True
+C104,provenance,200,answered,1,deepseek-flash,8,14,0,9.006,30900,919,53504,0,85323,False,,False
+C105,provenance,200,answered,1,deepseek-flash,3,3,0,4.469,3900,262,8320,0,12482,True,,True
+C106,provenance,200,answered,1,deepseek-flash,8,14,0,8.991,32676,1026,48512,0,82214,True,,True
+C107,provenance,200,answered,1,deepseek-flash,5,7,0,5.475,9450,470,25600,0,35520,True,,True
+C108,provenance,200,answered,1,deepseek-flash,8,14,0,8.944,22153,865,34304,0,57322,True,,True
+C109,provenance,200,answered,1,deepseek-flash,5,6,0,5.05,4549,492,19712,0,24753,True,,True
+C110,provenance,200,answered,1,deepseek-flash,3,4,0,3.633,4466,326,8576,0,13368,True,,True
+D101,idea,200,answered,1,deepseek-flash,3,3,0,3.096,2669,253,7424,0,10346,True,,True
+D102,idea,200,answered,1,deepseek-flash,1,0,0,1.224,192,51,1664,0,1907,False,,False
+D103,idea,200,answered,1,deepseek-flash,1,0,0,1.293,213,52,1664,0,1929,False,,False
+D104,idea,200,answered,1,deepseek-flash,2,2,0,2.0,1366,178,3584,0,5128,True,,True
+D105,idea,200,answered,1,deepseek-flash,1,0,0,1.398,215,51,1664,0,1930,False,,False
+D106,idea,200,answered,1,deepseek-flash,2,2,0,2.239,2269,175,3584,0,6028,True,,True
+D107,idea,200,answered,1,deepseek-flash,5,5,0,3.849,2623,420,13568,0,16611,False,,True
+D108,idea,200,answered,1,deepseek-flash,2,2,0,2.279,1816,185,3584,0,5585,True,,True
+D109,idea,200,answered,1,deepseek-flash,1,0,0,1.305,229,51,1664,0,1944,False,,False
+D110,idea,200,answered,1,deepseek-flash,1,0,0,1.297,231,51,1664,0,1946,False,,False
+D111,idea,200,answered,1,deepseek-flash,3,4,0,3.106,3877,306,7808,0,11991,True,,True
+D112,idea,200,answered,1,deepseek-flash,2,2,0,2.299,2365,177,3584,0,6126,True,,True
+D113,idea,200,answered,1,deepseek-flash,1,0,0,1.293,228,51,1664,0,1943,False,,False
+D114,idea,200,answered,1,deepseek-flash,1,0,0,1.609,228,52,1664,0,1944,False,,False
+D115,idea,200,answered,1,deepseek-flash,1,0,0,1.48,219,53,1664,0,1936,False,,False
+E101,citation,200,answered,1,deepseek-flash,2,1,0,2.058,410,97,4736,0,5243,True,,True
+E102,citation,200,answered,1,deepseek-flash,2,2,0,2.457,1590,156,3584,0,5330,True,,True
+E103,citation,200,answered,1,deepseek-flash,2,2,0,2.138,2434,159,3584,0,6177,True,,True
+E104,citation,200,answered,1,deepseek-flash,2,1,0,2.241,2099,87,3456,0,5642,True,,True
+E105,citation,200,answered,1,deepseek-flash,2,2,0,2.164,1928,164,3584,0,5676,True,,True
+E106,citation,200,answered,1,deepseek-flash,3,3,0,2.77,1914,233,6784,0,8931,True,,True
+E107,citation,200,answered,1,deepseek-flash,3,3,0,3.082,2514,205,7296,0,10015,True,,True
+E108,citation,200,answered,1,deepseek-flash,2,2,0,2.078,2793,171,3712,0,6676,True,,True
+E109,citation,200,answered,1,deepseek-flash,2,2,0,2.367,2463,158,3584,0,6205,True,,True
+E110,citation,200,answered,1,deepseek-flash,4,6,0,3.922,3986,448,12544,0,16978,True,,True

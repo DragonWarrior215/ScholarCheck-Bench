@@ -1,0 +1,41 @@
+{
+  "started": "2026-12-25T08:36:21.917923+00:00",
+  "config": {
+    "target": "DeepSeek-V4.1-Flash-1214",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "thinking": "off",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "max_turns": 8,
+    "max_tools": 15,
+    "timeout_seconds": 300,
+    "retries": 1
+  },
+  "mode": "live",
+  "node": "v26.14.0",
+  "hashes": {
+    "real/manifest.json": "614b619ba678442580b396a016f8031e958bd42a609f367a4370a33a3f6677ae",
+    "real/FORMAT.md": "116102bdb41055e338be1c6b4aec2cca843cda01297e0af44f3bd14a4836a1ab",
+    "real/tasks/public.json": "b090512567e1c4064bfa30301108b4245a9a9f1aafe57dfbfc8c9a8385740b84",
+    "real/gold/keys.json": "9b28aa479e343634e4cb7851a203c6ca79e932fd917108235d47442ecbd95355",
+    "runner/pi.mjs": "644330312cdf220fb41ab37a40c84a18c22e71fc11753a0a77a78b0c9cd2ddc0",
+    "runner/package-lock.json": "e0419aeadff20d5b29e60c9a7120cd751869d0870cbc21532673b9c1de73df79",
+    "scholarcheck/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scholarcheck/__main__.py": "3b34b7d34408b1ad220def17af3c918fd49cfa5696617d15d2503cfc8e41574f",
+    "scholarcheck/baseline.py": "a0d4415bfa218540b1d434071873d352cef864d6cb20f36f83d575e67dc5be93",
+    "scholarcheck/corpus.py": "7f02cc5b72e6f5bdb3ec6aa20cb5e8c612f1d6850ee53f7682efaf3039ead7b8",
+    "scholarcheck/d_smoke.py": "1bd20cc17b00c8d26ff9072c847ece8b2ad8275ba69d0f4458d2f1b06c0d215d",
+    "scholarcheck/evaluation.py": "bc9b2627d1c1870f8fb1d8380b0725fdec29aef840d11c506134bd2e87bc6a1c",
+    "scholarcheck/export.py": "dabc7f85c0119af8e0fddfeaea8cc22534076530b3d39aaad54a5827bf1f7374",
+    "scholarcheck/integration.py": "a450bceebea8fcf24f8e29a5acdeca10ace97ec9cbf123ae0f88e438500628b6",
+    "scholarcheck/pdfbuild.py": "120f24dc645ed722fdefbe58a0626ded7678916f4d8b882ccec184bc8204da52",
+    "scholarcheck/provenance.py": "6c9e12aa3298637044cbb32318687826de193b6e49c34766f9e74d420ac3330b",
+    "scholarcheck/real.py": "2c7c0899789a10dd59ff38ed557f5081fa84e6dfabf6f96c31ad281fd81c4d06",
+    "scholarcheck/run.py": "603d8fe2c32a0eccfc8fd652895c30435575465f2fc47aba3e918525bb666af8",
+    "scholarcheck/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scholarcheck/vendor/litsearch.py": "e1de4fde065d18a43d6a7c65fd318cbc0414cf11818a3de1985ae5764899efd6",
+    "scholarcheck/vendor/researchstudio.py": "f4acf89b5fea9649f17c9f26ff91aba024775960af21b410be7b5524726d6168",
+    "scholarcheck/vendor/scifact.py": "a463777f265655f2c28ed556577ca476bb07e2a5603a4fdc86082450d29b6319"
+  }
+}
