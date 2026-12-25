@@ -63,3 +63,15 @@ class PiRunnerTests(unittest.TestCase):
             self.assertEqual(events.count('request'),2)
             self.assertEqual(events.count('result'),1)
             self.assertEqual(events.count('response'),2)
+
+    @unittest.skipUnless((RUNNER/'node_modules/@earendil-works/pi-agent-core').exists(),'npm ci --prefix runner first')
+    def test_low_payload(self):
+        config=json.loads((RUNNER/'low.json').read_text())
+        self.assertEqual(config, dict(json.loads((RUNNER/'config.json').read_text()),thinking='low'))
+        with tempfile.TemporaryDirectory() as d:
+            row=asyncio.run(run_task(self.db,self.task,Path(d),dict(config,max_turns=2),True))
+            self.assertEqual(row['status'],'answered')
+            records=[json.loads(line) for line in (Path(d)/'A101'/row['trace']).read_text().splitlines()]
+            self.assertEqual([(r['thinking'],r['effort']) for r in records if r['event']=='request'],
+                             [('enabled','low')]*2)
+            self.assertFalse(any('reasoning_content' in r or 'request_id' in r and r['event']=='request' for r in records))

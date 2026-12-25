@@ -4,17 +4,37 @@
 
 [50 道题](real/tasks/public.json) · [论文目录](real/catalog.md) · [作答协议](real/FORMAT.md) · [Pi 运行手册](runner/README.md) · [团队分工](team/README.md) · [集中审核记录](team/PR-review.md)
 
-## 正式基线结果
+## Off 与 Low 实验结果
 
-Pi Agent Core 1.11.0，DeepSeek 官方接口返回 `deepseek-flash`，全程关闭思考。单轮独立运行 50 题，严格通过 **35/50（70%）**。165 次请求均成功，执行 213 次文献工具，另有 2 次超预算调用被拦截。开发试跑和复测不计入正式结果。
+Pi Agent Core 1.11.0 使用 DeepSeek 官方接口返回的模型别名 `deepseek-flash`。两轮各独立运行同一组 50 题，题库、评分器、文献工具和预算相同。严格通过要求答案和引证同时合格。
 
-| 文献检索 | 多文献整合 | 文本溯源 | 科研想法比较 | 引用核查 |
-|---:|---:|---:|---:|---:|
-| 7/10 | 3/5 | 9/10 | 6/15 | 10/10 |
+| 任务 | Off 关闭思考 | Low 低强度思考 |
+|---|---:|---:|
+| 文献检索 | 7/10 | 7/10 |
+| 多文献整合 | 3/5 | 4/5 |
+| 文本溯源 | 9/10 | 10/10 |
+| 科研想法比较 | 6/15 | 15/15 |
+| 引用核查 | 10/10 | 10/10 |
+| **合计** | **35/50（70%）** | **46/50（92%）** |
 
-[三轮实验与 60 份轨迹](experiments/README.md) · [结果分析](experiments/baseline-off-01/analysis.md) · [正式答卷](experiments/baseline-off-01/answers.json) · [逐题统计](experiments/baseline-off-01/tasks.csv)
+Low 比 Off 高 22 个百分点。33 题两轮均通过，13 题仅 Low 通过，2 题仅 Off 通过，另 2 题均未通过。两种模式各运行一次，结果不包含开发试跑和复测。单轮对比无法排除生成波动。
 
-重建语料后用 `python3 -m scholarcheck.real evaluate experiments/baseline-off-01/answers.json` 可离线复算 35 道通过。下方的参考答案回放仅检查评分器。
+| 归档 | 请求数 | 工具执行 | Token 总量 | 累计用时 | 复核材料 |
+|---|---:|---:|---:|---:|---|
+| [Off 轨迹](experiments/baseline-off-01) | 165 | 213 | 888,870 | 182.68 秒 | [答卷](experiments/baseline-off-01/answers.json) · [判分](experiments/baseline-off-01/report.json) · [分析](experiments/baseline-off-01/analysis.md) |
+| [Low 轨迹](experiments/baseline-low-01) | 152 | 196 | 750,662 | 318.95 秒 | [答卷](experiments/baseline-low-01/answers.json) · [判分](experiments/baseline-low-01/report.json) · [统计](experiments/baseline-low-01/tasks.csv) |
+
+[四轮实验记录](experiments/README.md) · [50 题配对结果](experiments/paired.csv) · [Low 配置](runner/low.json)
+
+### 离线复核
+
+直接执行第一条命令可核对两组运行配置和请求模式，并输出逐题对比表。后两条命令需要先按下方步骤重建语料。三条命令均无需 API 密钥。
+
+```sh
+python3 experiments/compare.py
+python3 -m scholarcheck.real evaluate experiments/baseline-off-01/answers.json
+python3 -m scholarcheck.real evaluate experiments/baseline-low-01/answers.json
+```
 
 ## 安装与验证
 
@@ -32,11 +52,11 @@ python3 -m scholarcheck.real evaluate real/examples/reference.json
 
 ## 用 Pi Agent 运行实验
 
-每题新建独立 Pi Agent，只能调用 search、page、evidence 三种本地论文工具。[默认配置](runner/config.json) 使用官方接口的 `deepseek-flash` 别名，目标版本为 DeepSeek-V4.1-Flash-1214。开跑前核实别名映射和课程要求。每次尝试最多 8 轮、15 次工具调用、300 秒，本组只测试思考模式 Off。运行器拒绝其他模式。
+每题新建独立 Pi Agent，只能调用 search、page、evidence 三种本地论文工具。[默认配置](runner/config.json) 使用官方接口的 `deepseek-flash` 别名，目标版本为 DeepSeek-V4.1-Flash-1214。开跑前核实别名映射和课程要求。每次尝试最多 8 轮、15 次工具调用、300 秒，默认配置为 Off。Low 对照实验使用 `python3 -m scholarcheck.run live low02 --config runner/low.json`，使用新的运行编号并单独统计。
 
 ### 作业三实验与提交范围
 
-本组采用单一 Off 配置，具体模型及 Agent 配置以课程通知为准。对 50 题逐一检查可解性和验收条件，统一工具权限及预算，保留真实输出和轨迹。结合轨迹排查环境、题目、评分器问题，修订后另开编号复测并保留原记录。不要将模拟结果或参考答案回放计入正式成绩。
+本组以 Off 为基线，另以 Low 做配对对照，具体模型及 Agent 配置以课程通知为准。对 50 题逐一检查可解性和验收条件，统一工具权限及预算，保留真实输出和轨迹。结合轨迹排查环境、题目、评分器问题，修订后另开编号复测并保留原记录。不要将模拟结果或参考答案回放计入正式成绩。
 
 按论文形式组织 PDF，汇总全部 50 题并按题型分析，按建议框架选至少 3 个代表性案例。记录实际的集中审核流程和个人贡献。最终以“组号_作业三”提交报告、题目及输入资源、标准答案或验收条件、评测脚本、基线结果、运行轨迹和贡献记录。运行目录默认不随仓库同步，需单独整理。
 

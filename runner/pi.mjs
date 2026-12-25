@@ -9,7 +9,8 @@ const input = createInterface({input:process.stdin})[Symbol.asyncIterator]();
 const read = async () => JSON.parse((await input.next()).value);
 const send = value => console.log(JSON.stringify(value));
 const {config:c, prompt, offline, id} = await read();
-if (c.thinking !== 'off') throw Error('Only thinking=off is supported');
+if (!['off','low'].includes(c.thinking)) throw Error('Unsupported thinking level');
+const low=c.thinking==='low';
 const models = createModels();
 models.setProvider(deepseekProvider());
 const model = models.getModel('deepseek', c.model);
@@ -36,7 +37,7 @@ const tools = [
 async function fixture(url, init) {
   const body = JSON.parse(init.body);
   if (body.model!==c.model || body.max_tokens!==c.max_tokens ||
-      body.thinking?.type!=='disabled' || 'reasoning_effort' in body) throw Error('payload mismatch');
+      body.thinking?.type!==(low?'enabled':'disabled') || (low?body.reasoning_effort!=='low':'reasoning_effort' in body)) throw Error('payload mismatch');
   if (turns===c.max_turns && (body.tools || body.response_format?.type!=='json_object' ||
       body.messages.at(-1).role!=='user')) throw Error('finalization policy mismatch');
   const first = !body.messages.some(m=>m.role==='tool');
@@ -68,9 +69,10 @@ const agent = new Agent({
       onResponse:r=>{status=r.status; send({event:'http',status});},
       onPayload:body=>{
         body.max_tokens=c.max_tokens;
-        body.thinking={type:'disabled'};
+        body.thinking={type:low?'enabled':'disabled'};
         body.temperature=c.temperature;
-        delete body.reasoning_effort;
+        if(low) body.reasoning_effort='low';
+        else delete body.reasoning_effort;
         const final = turns===c.max_turns || count>=c.max_tools;
         if (final) {
           delete body.tools;
@@ -90,7 +92,7 @@ agent.subscribe(e=>{
   if(e.type==='message_end' && e.message.role==='assistant'){
     const m=e.message;
     send({event:'assistant',stop:m.stopReason,model:returnedModel||m.responseModel||'unreported',
-      usage:m.usage,content:m.content.filter(b=>b.type==='text'||b.type==='toolCall')});
+      has_reasoning:m.content.some(b=>b.type==='thinking'&&b.thinking?.length>0),usage:m.usage,content:m.content.filter(b=>b.type==='text'||b.type==='toolCall')});
   }
   if(e.type==='tool_execution_end' && e.isError) send({event:'tool_error',call:e.toolCallId});
 });

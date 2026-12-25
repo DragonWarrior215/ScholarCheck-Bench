@@ -8,3 +8,5 @@ real/papers.jsonl
 .DS_Store
 .venv/
 node_modules/
+/report/
+/4_作业三.zip
