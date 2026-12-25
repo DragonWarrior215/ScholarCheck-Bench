@@ -41,21 +41,24 @@ class Corpus:
                 self.df.update(counts.keys())
         self.avg = sum(row[3] for row in self.rows) / max(1,len(self.rows)) or 1
 
-    def search(self, query, k=5):
+    def search(self, query, k=5, *, paper=None, offset=0, passages=False):
         if k < 1:
             raise ValueError('k must be positive')
         best = {}
         terms = set_terms(query)
         for pid, ref, counts, length in self.rows:
+            if paper and pid != paper:
+                continue
+            key = ref if passages else pid
             score = 0
             for t in terms:
                 f = counts[t]
                 idf = math.log((len(self.rows)+1)/(self.df[t]+.5))
                 score += idf * f * 2.2 / (f + 1.2*(.25+.75*length/self.avg))
-            if score > best.get(pid, {}).get('score', 0):
-                best[pid] = dict(paper=pid, title=self.docs[pid]['title'], evidence=ref,
+            if score > best.get(key, {}).get('score', 0):
+                best[key] = dict(paper=pid, title=self.docs[pid]['title'], evidence=ref,
                                  text=self.spans[ref], score=score)
-        return sorted(best.values(), key=lambda x:(-x['score'],x['paper']))[:k]
+        return sorted(best.values(), key=lambda x:(-x['score'],x['paper']))[offset:offset+k]
 
 
 def set_terms(query):
