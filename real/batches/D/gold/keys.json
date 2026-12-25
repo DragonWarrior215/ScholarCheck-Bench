@@ -1,0 +1,122 @@
+{
+  "D108": {
+    "sets": [
+      [
+        "2203.11171v4:p001b006"
+      ]
+    ],
+    "paper": "2203.11171v4",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    },
+    "rationale": "problem：均为复杂推理求解；mechanism：都对多条推导按答案边缘化；insight：都利用多路推导汇聚到唯一答案；domain：均属语言模型推理。四项依据均为 2203.11171v4:p001b006"
+  },
+  "D109": {
+    "sets": [
+      [
+        "2305.10601v2:p001b010"
+      ]
+    ],
+    "paper": "2305.10601v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "differ",
+      "insight": "differ",
+      "domain": "match"
+    },
+    "rationale": "problem：均处理需前瞻的通用求解；mechanism：单路径贪心与多路径自评搜索不同；insight：局部最优足够与需要全局探索冲突；domain：均属语言模型推理。四项依据均为 2305.10601v2:p001b010"
+  },
+  "D110": {
+    "sets": [
+      [
+        "2103.14030v2:p001b005"
+      ]
+    ],
+    "paper": "2103.14030v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "partial",
+      "insight": "partial",
+      "domain": "match"
+    },
+    "rationale": "problem：目标都是通用视觉骨干；mechanism：保留分层局部窗口但去掉移位；insight：保留局部计算效率而不采纳跨窗联系；domain：都是计算机视觉。四项依据均为 2103.14030v2:p001b005"
+  },
+  "D111": {
+    "sets": [
+      [
+        "2010.11929v2:p001b005"
+      ]
+    ],
+    "paper": "2010.11929v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "insufficient",
+      "insight": "match",
+      "domain": "match"
+    },
+    "rationale": "problem：均为图像分类；mechanism：摘要只说图块序列，未给出步长；insight：均认为分类可摆脱卷积网络；domain：均属视觉识别。四项依据均为 2010.11929v2:p001b005"
+  },
+  "D112": {
+    "sets": [
+      [
+        "2103.00020v1:p001b004"
+      ]
+    ],
+    "paper": "2103.00020v1",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    },
+    "rationale": "problem：都学习图像表示；mechanism：均预测图文配对；insight：都以更宽泛的语言监督替代固定类别；domain：同为视觉语言预训练。四项依据均为 2103.00020v1:p001b004"
+  },
+  "D113": {
+    "sets": [
+      [
+        "2303.11366v4:p001b009"
+      ]
+    ],
+    "paper": "2303.11366v4",
+    "axes": {
+      "problem": "match",
+      "mechanism": "partial",
+      "insight": "match",
+      "domain": "match"
+    },
+    "rationale": "problem：同为试错改进决策；mechanism：保留反思记忆又增加原文排除的权重更新；insight：均认可语言反馈对以后决策有用；domain：同为交互式语言智能体。四项依据均为 2303.11366v4:p001b009"
+  },
+  "D114": {
+    "sets": [
+      [
+        "1810.04805v2:p001b004"
+      ]
+    ],
+    "paper": "1810.04805v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "insufficient",
+      "domain": "match"
+    },
+    "rationale": "problem：均预训练通用语言表示；mechanism：均在所有层双向联合建模；insight：摘要未比较两侧对问答的贡献大小；domain：同为自然语言理解。四项依据均为 1810.04805v2:p001b004"
+  },
+  "D115": {
+    "sets": [
+      [
+        "1706.03762v7:p001b011"
+      ]
+    ],
+    "paper": "1706.03762v7",
+    "axes": {
+      "problem": "match",
+      "mechanism": "differ",
+      "insight": "differ",
+      "domain": "match"
+    },
+    "rationale": "problem：同做机器翻译；mechanism：纯循环与完全去除循环的注意力结构不同；insight：循环必要与无需循环冲突；domain：同为自然语言处理。四项依据均为 1706.03762v7:p001b011"
+  }
+}
