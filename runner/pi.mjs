@@ -9,6 +9,7 @@ const input = createInterface({input:process.stdin})[Symbol.asyncIterator]();
 const read = async () => JSON.parse((await input.next()).value);
 const send = value => console.log(JSON.stringify(value));
 const {config:c, prompt, offline, id} = await read();
+if (c.thinking !== 'off') throw Error('Only thinking=off is supported');
 const models = createModels();
 models.setProvider(deepseekProvider());
 const model = models.getModel('deepseek', c.model);
@@ -35,7 +36,7 @@ const tools = [
 async function fixture(url, init) {
   const body = JSON.parse(init.body);
   if (body.model!==c.model || body.max_tokens!==c.max_tokens ||
-      body.thinking?.type!==(c.thinking==='off'?'disabled':'enabled')) throw Error('payload mismatch');
+      body.thinking?.type!=='disabled' || 'reasoning_effort' in body) throw Error('payload mismatch');
   const first = !body.messages.some(m=>m.role==='tool');
   const delta = first ? {tool_calls:[{index:0,type:'function',id:'mock1',
     function:{name:'search',arguments:'{"query":"attention"}'}}]} :
@@ -65,9 +66,9 @@ const agent = new Agent({
       onResponse:r=>{status=r.status; send({event:'http',status});},
       onPayload:body=>{
         body.max_tokens=c.max_tokens;
-        body.thinking={type:c.thinking==='off'?'disabled':'enabled'};
-        if(c.thinking==='off') {body.temperature=c.temperature;delete body.reasoning_effort;}
-        else {delete body.temperature;body.reasoning_effort=c.thinking;}
+        body.thinking={type:'disabled'};
+        body.temperature=c.temperature;
+        delete body.reasoning_effort;
         if(turns===c.max_turns || count>=c.max_tools) {delete body.tools;delete body.tool_choice;}
         send({event:'request',turn:turns,model:body.model,thinking:body.thinking.type,
               effort:body.reasoning_effort,temperature:body.temperature,max_tokens:body.max_tokens});

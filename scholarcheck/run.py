@@ -249,10 +249,11 @@ async def main():
     if args.mode=='live' and not os.getenv('DEEPSEEK_API_KEY','').strip():
         p.error('DEEPSEEK_API_KEY is required for live mode')
     config=read(args.config)
+    if config.get('thinking') != 'off':
+        p.error('This project is configured for thinking=off')
     defaults=read(RUNNER/'config.json')
     if (set(config)!=set(defaults) or config['base_url']!='https://api.deepseek.com'
         or config['model']!='deepseek-flash' or config['target']!='DeepSeek-V4.1-Flash-1214'
-        or config['thinking'] not in ('off','low','high','max')
         or not 0<=config['temperature']<=2
         or any(type(config[k]) is not int or config[k]<1 for k in
                ('timeout_seconds','max_turns','max_tools','max_tokens'))

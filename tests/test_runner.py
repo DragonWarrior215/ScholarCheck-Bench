@@ -44,13 +44,18 @@ class PiRunnerTests(unittest.TestCase):
     def test_sdk_and_trace(self):
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d)
-            config=dict(self.config,thinking='low')
+            config=self.config
             with patch.dict('os.environ',DEEPSEEK_API_KEY='test-secret-do-not-record'):
                 row=asyncio.run(run_task(self.db,self.task,folder,config,True))
             self.assertEqual(row['status'],'answered')
             trace=(folder/'A101'/row['trace']).read_text()
             self.assertNotIn('test-secret-do-not-record',trace)
-            events=[json.loads(line)['event'] for line in trace.splitlines()]
+            records=[json.loads(line) for line in trace.splitlines()]
+            for item in records:
+                if item['event']=='request':
+                    self.assertEqual(item['thinking'],'disabled')
+                    self.assertNotIn('effort',item)
+            events=[item['event'] for item in records]
             self.assertEqual(events.count('request'),2)
             self.assertEqual(events.count('result'),1)
             self.assertEqual(events.count('response'),2)
