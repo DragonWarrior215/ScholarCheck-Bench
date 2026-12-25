@@ -1,6 +1,7 @@
 """Private evaluation. Never expose this module or gold/ to the tested agent."""
 import json
 from .corpus import ROOT
+from .__main__ import unique
 from .vendor.litsearch import calculate_recall
 from .vendor.scifact import contains_evidence, compute_f1
 
@@ -58,15 +59,28 @@ def score(task, gold, pred, corpus):
 
 
 def evaluate(corpus, predictions, root=ROOT):
-    tasks = json.loads((root/'tasks/public.json').read_text())
-    keys = json.loads((root/'gold/keys.json').read_text())
+    from . import integration, provenance
+    tasks = json.loads((root/'tasks/public.json').read_text(encoding='utf8'), object_pairs_hook=unique)
+    keys = json.loads((root/'gold/keys.json').read_text(encoding='utf8'), object_pairs_hook=unique)
     ids = [t['id'] for t in tasks]
     if len(set(ids))!=len(ids) or set(ids)!=set(keys) or not ids:
         raise ValueError('invalid task manifest')
     if not isinstance(predictions,dict) or set(predictions)-set(ids):
         raise ValueError('expected predictions keyed by known task IDs')
+    kinds = {task['type'] for task in tasks}
+    specialized = {'fields': integration, 'provenance': provenance}
+    if kinds - {'retrieval', 'idea', 'citation'} - specialized.keys():
+        raise ValueError('unknown task type')
     rows = {}
+    breakdown = {}
+    for kind, module in specialized.items():
+        if kind in kinds:
+            report = module.evaluate(corpus, predictions, root)
+            rows.update(report.pop('results'))
+            breakdown[kind] = report
     for task in tasks:
+        if task['type'] in specialized:
+            continue
         tid = task['id']
         gold = keys[tid]
         if not gold['sets'] or any(not g or len(g)>task['limit'] or
@@ -88,8 +102,15 @@ def evaluate(corpus, predictions, root=ROOT):
         true = {i for i in citations if keys[i]['label']==label}
         found = {i for i in citations if rows[i].get('label')==label}
         stats[label] = compute_f1(dict(correct=len(true & found),retrieved=len(found),relevant=len(true)))
-    return dict(total=len(rows),passed=sum(r['passed'] for r in rows.values()),
+    if set(rows) != set(ids):
+        raise ValueError('incomplete scoring coverage')
+    for kind in sorted(kinds):
+        group = [rows[t['id']] for t in tasks if t['type']==kind]
+        stats_by_type = breakdown.setdefault(kind, {})
+        stats_by_type.update(total=len(group), passed=sum(r['passed'] for r in group),
+                             missing=sum(r.get('error')=='missing' for r in group))
+    return dict(total=len(rows),by_type=breakdown,passed=sum(r['passed'] for r in rows.values()),
                 recall_at_k=mean('retrieval','recall'),mrr=mean('retrieval','rr'),
                 idea_axis_accuracy=mean('idea','axis_accuracy'),
-                citation_macro_f1=sum(v['f1'] for v in stats.values())/len(LABELS),
+                citation_macro_f1=sum(v['f1'] for v in stats.values())/len(LABELS) if citations else None,
                 results=rows)

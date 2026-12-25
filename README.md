@@ -1,8 +1,20 @@
 # ScholarCheck-Bench
 
-[团队分工](team/README.md) · [真实论文集与重建步骤](real/README.md) · [第一批 18 题](real/tasks/public.json)
+[团队分工](team/README.md) · [真实论文集与重建步骤](real/README.md) · [统一题库 50 题](real/tasks/public.json)
 
 新克隆请先执行 `sh real/download.sh` 和 `python3 -m scholarcheck.pdfbuild` 重建真实语料，再运行完整测试。只做模拟练习可跳过下载，使用 `python3 -m unittest discover -s tests -p test_framework.py`。
+
+## 正式题库
+
+在根目录运行。发布给被测 Agent 的材料仅限 runs/real-agent.zip。参考答案回放验证评分器，正式成绩须另行采集。
+
+```sh
+python3 -m scholarcheck.real export
+python3 -m scholarcheck.real evaluate real/examples/reference.json
+python3 -m unittest discover -s tests
+```
+
+[集中审核记录](team/PR-review.md) · [作答协议](real/FORMAT.md)
 
 ## 模拟练习
 
@@ -40,4 +52,4 @@ python3 -m scholarcheck.export
 
 ## 真实论文集（独立于上述模拟练习）
 
-查看 [第一批真实任务与复现步骤](real/README.md) 和 [论文目录](real/catalog.md)。使用 python3 -m scholarcheck.real 入口。首次从不含全文的副本运行，先按真实集说明重建输入再运行完整测试。
+查看 [50 道真实任务与复现步骤](real/README.md) 和 [论文目录](real/catalog.md)。使用 python3 -m scholarcheck.real 入口。首次从不含全文的副本运行，先按真实集说明重建输入再运行完整测试。

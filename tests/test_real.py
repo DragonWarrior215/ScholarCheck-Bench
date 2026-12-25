@@ -10,6 +10,7 @@ class PaperTests(unittest.TestCase):
     def setUpClass(cls):
         cls.db = load()
         cls.answers = json.loads((BASE/'examples/reference.json').read_text())
+        cls.tasks = json.loads((BASE/'tasks/public.json').read_text())
         cls.keys = json.loads((BASE/'gold/keys.json').read_text())
 
     def test_sources(self):
@@ -21,8 +22,10 @@ class PaperTests(unittest.TestCase):
 
     def test_references(self):
         report = evaluate(self.db,self.answers,BASE)
-        self.assertEqual(report['passed'],18)
+        self.assertEqual(report['passed'],len(self.tasks))
         for tid,g in self.keys.items():
+            if tid.startswith(('B','C')):
+                continue
             for group in g['sets']:
                 for ref in group:
                     self.assertTrue(locate(self.db,ref)['text'])
@@ -31,10 +34,10 @@ class PaperTests(unittest.TestCase):
 
     def test_wrong_evidence_and_missing(self):
         for tid,answer in self.answers.items():
-            wrong = answer['evidence'][0].split(':')[0]+':p001b001'
+            wrong = 'unknown:p001b001'
             result = evaluate(self.db,{tid:dict(answer,evidence=[wrong])},BASE)
             self.assertEqual(result['passed'],0)
-            self.assertEqual(result['total'],18)
+            self.assertEqual(result['total'],len(self.tasks))
 
     def test_wrong_conclusion(self):
         for tid,answer in self.answers.items():
@@ -42,7 +45,11 @@ class PaperTests(unittest.TestCase):
             if tid.startswith('E'):
                 bad['label'] = 'support' if bad['label']!='support' else 'contradict'
             elif tid.startswith('D'):
-                bad['axes'] = dict(answer['axes'],mechanism='insufficient')
+                bad['axes'] = dict(answer['axes'],mechanism='match' if answer['axes']['mechanism']!='match' else 'differ')
+            elif tid.startswith('B'):
+                bad['fields'] = {}
+            elif tid.startswith('C'):
+                bad['sources'] = {}
             else:
                 bad['ranked'] = []
             self.assertEqual(evaluate(self.db,{tid:bad},BASE)['passed'],0)

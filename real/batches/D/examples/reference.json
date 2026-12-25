@@ -1,0 +1,98 @@
+{
+  "D108": {
+    "paper": "2203.11171v4",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    },
+    "evidence": [
+      "2203.11171v4:p001b006"
+    ]
+  },
+  "D109": {
+    "paper": "2305.10601v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "differ",
+      "insight": "differ",
+      "domain": "match"
+    },
+    "evidence": [
+      "2305.10601v2:p001b010"
+    ]
+  },
+  "D110": {
+    "paper": "2103.14030v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "partial",
+      "insight": "partial",
+      "domain": "match"
+    },
+    "evidence": [
+      "2103.14030v2:p001b005"
+    ]
+  },
+  "D111": {
+    "paper": "2010.11929v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "insufficient",
+      "insight": "match",
+      "domain": "match"
+    },
+    "evidence": [
+      "2010.11929v2:p001b005"
+    ]
+  },
+  "D112": {
+    "paper": "2103.00020v1",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "match",
+      "domain": "match"
+    },
+    "evidence": [
+      "2103.00020v1:p001b004"
+    ]
+  },
+  "D113": {
+    "paper": "2303.11366v4",
+    "axes": {
+      "problem": "match",
+      "mechanism": "partial",
+      "insight": "match",
+      "domain": "match"
+    },
+    "evidence": [
+      "2303.11366v4:p001b009"
+    ]
+  },
+  "D114": {
+    "paper": "1810.04805v2",
+    "axes": {
+      "problem": "match",
+      "mechanism": "match",
+      "insight": "insufficient",
+      "domain": "match"
+    },
+    "evidence": [
+      "1810.04805v2:p001b004"
+    ]
+  },
+  "D115": {
+    "paper": "1706.03762v7",
+    "axes": {
+      "problem": "match",
+      "mechanism": "differ",
+      "insight": "differ",
+      "domain": "match"
+    },
+    "evidence": [
+      "1706.03762v7:p001b011"
+    ]
+  }
+}
