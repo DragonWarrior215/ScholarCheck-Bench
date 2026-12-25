@@ -306,7 +306,13 @@ class MemberCBatchTests(unittest.TestCase):
                     expected = {'paper', 'axes', 'evidence'} if idea else {'sources', 'evidence'}
                     self.assertEqual(set(example), expected)
                 refs = {r for group in key['sets'] for r in group}
-                self.assertFalse(used & refs)
+                # A107 asks for the batching method + COCO gains; D107 compares
+                # the same implementation with an industrial time-series idea.
+                shared = {'2103.14030v2:p005b021'} if idea and 'A107' in main else set()
+                self.assertEqual(used & refs, shared)
+                if shared:
+                    self.assertTrue(shared <= set(main['A107']['sets'][0]))
+                    self.assertNotEqual(main['A107']['sets'], key['sets'])
                 used.update(refs)
                 for ref in refs:
                     self.assertTrue(self.db.spans[ref].strip())

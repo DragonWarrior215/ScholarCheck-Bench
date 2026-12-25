@@ -1,5 +1,7 @@
 """Score multi-paper integration fields: sources, value, unit, tolerance and evidence."""
 import argparse
+import math
+from decimal import Decimal
 import json
 from pathlib import Path
 
@@ -9,7 +11,8 @@ from .vendor.scifact import compute_f1, contains_evidence
 
 
 def _number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return ((type(value) is int and value.bit_length() <= 1023) or
+            (type(value) is float and math.isfinite(value)))
 
 
 def _sources(value, corpus):
@@ -88,7 +91,7 @@ def score(task, gold, pred, corpus):
         parsed = {}
         for name in names:
             raw = raw_fields[name]
-            if not isinstance(raw, dict):
+            if not isinstance(raw, dict) or not {'unit','value','sources','evidence'} <= raw.keys():
                 raise ValueError(f'invalid field {name}')
             sources = _sources(raw.get('sources'), corpus)
             unit = raw.get('unit')
@@ -114,7 +117,8 @@ def score(task, gold, pred, corpus):
             value_ok = answer['value'] is None
         else:
             value_ok = answer['value'] is not None and (
-                abs(answer['value'] - target['value']) <= target['tolerance'])
+                abs(Decimal(str(answer['value'])) - Decimal(str(target['value'])))
+                <= Decimal(str(target['tolerance'])))
         evidence_ok = contains_evidence(answer['evidence'], target['sets'])
         details[name] = dict(sources_ok=sources_ok, unit_ok=unit_ok,
                              value_ok=value_ok, evidence_ok=evidence_ok)

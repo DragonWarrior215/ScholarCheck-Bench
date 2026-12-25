@@ -26,6 +26,13 @@ def locate(db, ref):
                 local=pdf.as_uri()+f'#page={page}',source=f'https://arxiv.org/pdf/{pid}#page={page}')
 
 
+def export_bundle(path):
+    path.parent.mkdir(exist_ok=True)
+    with ZipFile(path,'w',ZIP_DEFLATED) as z:
+        for name in ['FORMAT.md','tasks/public.json','papers.jsonl','manifest.json']:
+            z.write(BASE/name,Path(name).name)
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest='cmd',required=True)
@@ -47,10 +54,7 @@ def main():
         out = locate(db,args.ref)
     elif args.cmd=='export':
         path = ROOT/'runs/real-agent.zip'
-        path.parent.mkdir(exist_ok=True)
-        with ZipFile(path,'w',ZIP_DEFLATED) as z:
-            for name in ['FORMAT.md','tasks/public.json','papers.jsonl','manifest.json']:
-                z.write(BASE/name,Path(name).name)
+        export_bundle(path)
         out = str(path)
     elif args.paper:
         if args.paper not in db.docs:
